@@ -33,3 +33,19 @@ obijuan@Hoth:~/Develop/Learn-zx-spectrum-asm
 $
 ```
 
+Para instalarlo me he bajado el paquete [ZEsarUX_linux-10.3-ubuntu22_x86_64.tar.gz](https://github.com/chernandezba/zesarux/releases/download/ZEsarUX-10.3/ZEsarUX_linux-10.3-ubuntu22_x86_64.tar.gz)
+
+Lo he decomprimido y ejecutado el `install.sh`
+
+```
+obijuan@Hoth:~/Bin/ZEsarUX-10.3
+$ sudo ./install.sh
+Installing ZEsarUX under /usr ...
+Install done
+obijuan@Hoth:~/Bin/ZEsarUX-10.3
+$ 
+```
+Ahora ya se puede arrancar zesaurx desde la línea de comandos
+
+
+
