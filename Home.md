@@ -97,3 +97,5 @@ Uncompressing Linux... done, booting the kernel ... Just kidding ;)
 Y nos aparece esta pantalla
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/00-hello-world.png?raw=true)
+
+En realidad me aparece la pantalla de inicio (que sólo debe aparecer la primera vez) pero no consigo que se quita. Al volver a arrancar siempre aparece... es molesto
