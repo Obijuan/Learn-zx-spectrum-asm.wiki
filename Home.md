@@ -1,0 +1,5 @@
+# LOG
+Esperimentos y log de aprendizaje del libro "Ensamblador para ZX Spectrum ¿Hacemos un juego?", de [Juan Antonio Rubio García](https://espamatica.com/)
+
+
+
