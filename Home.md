@@ -102,7 +102,7 @@ En realidad me aparece la pantalla de inicio (que sólo debe aparecer la primera
 
 Con esto ha mejorado un poco...
 
-```
+```bash
 zesarux --disable-all-first-aid holamundo.tap
 ```
 
@@ -110,8 +110,11 @@ Pero todavía sale el mensaje bienvenida (que se quita a los pocos segundos)
 
 OK!!! Ya he dado con la tecla:
 
-```
+```bash
 zesarux --disable-all-first-aid --nowelcomemessage  holamundo.tap
 ```
 
+He añadido los scripts `build.sh` y `run.sh` para hacerlo más sencillo. Estamos listos para seguir con los ejemplos!!!
+
+(TODO: holamundo2.asm)
 
