@@ -49,7 +49,7 @@ Ahora ya se puede arrancar zesaurx desde la línea de comandos
 
 Este es el hola mundo:
 
-```z80
+```asm
 org $8000
 ret
 end $8000
