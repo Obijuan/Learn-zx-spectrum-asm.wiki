@@ -47,5 +47,53 @@ $
 ```
 Ahora ya se puede arrancar zesaurx desde la línea de comandos
 
+Este es el hola mundo:
+
+```z80
+org $8000
+ret
+end $8000
+```
+
+Lo compilamos con esta línea
+
+```
+pasmo --name HolaMundo --tapbas holamundo.asm holamundo.tap --log
+```
+
+Se genera el ejecutable holanumdo.tap y lo abrimos con el emulador
 
 
+```
+obijuan@Hoth:~/Develop/Learn-zx-spectrum-asm/01-Hello-world
+$ zesarux holamundo.tap 
+ZEsarUX - ZX Second-Emulator And Released for UniX
+https://github.com/chernandezba/zesarux
+
+Copyright (C) 2013 Cesar Hernandez Bano
+
+ZEsarUX is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+Please read the other licenses used in ZEsarUX, from the menu Help->Licenses or just open files from folder licenses/
+
+
+ZEsarUX v.10.3 - La Abadia del Crimen edition. 10 May 2023
+
+Uncompressing Linux... done, booting the kernel ... Just kidding ;)
+
+```
+
+Y nos aparece esta pantalla
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/00-hello-world.png?raw=true)
