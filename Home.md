@@ -108,6 +108,10 @@ zesarux --disable-all-first-aid holamundo.tap
 
 Pero todavía sale el mensaje bienvenida (que se quita a los pocos segundos)
 
+OK!!! Ya he dado con la tecla:
 
+```
+zesarux --disable-all-first-aid --nowelcomemessage  holamundo.tap
+```
 
 
