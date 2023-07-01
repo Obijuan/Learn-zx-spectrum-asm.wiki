@@ -232,3 +232,8 @@ msg:  defm 'Holi...',$00
 ```
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/05-hello-world.png)
+
+### Subrutinas en ROM
+
+
+
