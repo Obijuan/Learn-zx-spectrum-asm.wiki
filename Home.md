@@ -259,9 +259,33 @@ Esto es lo que sale al ejecutarlo:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/07-hello-world.png)
 
+Vamos a hacerlo en ensamblador. Lo primero es aprender a cambiar el borde. Eso se hace escribiendo el color en el puerto 0xFE
 
+* **holamundo6.asm**
 
+```asm
+;-----------------------------------------------------------------------------
+;-- Ejemplo para cambiar el borde a otro color
+;-----------------------------------------------------------------------------
 
+    ;--- Puerto a escribir para cambiar el color
+    ;--- del borde
+BORDER: EQU $FE
+
+    org $8000
+
+    ld a, 1  ;-- Color azul
+
+    ;-- Escribir en el puerto
+    out (BORDER), a
+
+    ;-- Terminar
+    ret
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/08-hello-world.png)
 
 
 
