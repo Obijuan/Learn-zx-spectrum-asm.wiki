@@ -116,5 +116,30 @@ zesarux --disable-all-first-aid --nowelcomemessage  holamundo.tap
 
 He añadido los scripts `build.sh` y `run.sh` para hacerlo más sencillo. Estamos listos para seguir con los ejemplos!!!
 
-(TODO: holamundo2.asm)
+### Escritura en la memoria de pantalla
+
+Este es el programa `holamundo2.asm` que escribe el valor `0xFF` en la dirección `0x4000` y por tanto se encienden 8 pixeles con los atributos actuales (color negro sobre fondo blanco) 
+
+```asm
+;-- Programa hola mundo
+
+;--- Comienzo de la RAM
+    org $8000
+
+    ld hl, $4000   ;--- Direccion de comienzo de la memoria de video
+    ld (hl), $FF   ;--- Activar 8 pixeles
+    ret
+
+    end $8000
+```
+
+Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/01-hello-world.png?raw=true)
+
+## 2023-07-01
+
+ 
+
+
 
