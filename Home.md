@@ -287,6 +287,89 @@ BORDER: EQU $FE
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/08-hello-world.png)
 
+Ahora ya podemos usar la rutina de locate para la ROM. Esta rutina usa un sistema de coordenadas diferentes. La esquina superior izquierda se encuentra en la posición (24, 33), la que nosotros llamamos (0,0) en Basic con Print-AT
 
+Este es el programa que escribe 4 Aes en las esquinas. Vemos que las As inferiores no están abajo del todo: esa es la parte que usa el spectrum para comunicarse con el usuario. Si imprimimos ahí se produce un scroll de la pantalla
+
+```asm
+;-----------------------------------------------------------------------------
+;-- Impresion del caracter 'A' en cada esquina de la pantalla, usando
+;-- la rutina ROM de locate
+;-----------------------------------------------------------------------------
+
+    ;--- Puerto a escribir para cambiar el color
+    ;--- del borde
+BORDER: EQU $FE
+
+;-------------------------------------------------------------
+;-- RUTINAS DE LA MEMORIA ROM
+;-------------------------------------------------------------
+
+;-------------------------------------------------------
+;-- LOCATE: Posicionar el cursor (x,y)
+;--
+;-- ENTRADA: 
+;--    B : Coordenada y
+;-     C : Coordenada X
+;--
+;--  Esquina superior izquierda: (y=24, x=33)
+;--  Esquina superior derecha: (y=24, x=2)
+;--  Esquina inferior izquierda (y=3, x=33)
+;--  Esquina inferior derecha: (y=3, x=2)
+;-------------------------------------------------------
+LOCATE: EQU $0DD9
+
+
+;-----------------------------------
+;-- MAIN
+;-----------------------------------
+    org $8000
+
+    ;-- Poner borde Azul
+    ld a, 1
+    out (BORDER), a
+
+    ;-- Caracter en la esquina superior izquierda (24, 33)
+    ld b, 24
+    ld c, 33
+    call LOCATE
+
+    ld a, 'A'
+    rst $10
+
+    ;-- Esquina superior derecha (24, 2)
+    ld b, 24
+    ld c, 2
+    call LOCATE
+
+    ld a, 'A'
+    rst $10
+
+    ;-- Esquina inferior izquierda (3, 33)
+    ld b, 3
+    ld c, 33
+    call LOCATE
+
+    ld a, 'A'
+    rst $10
+
+    ;-- Esquina inferior derecha (3, 2)
+    ld b, 3
+    ld c, 2
+    call LOCATE
+
+    ld a, 'A'
+    rst $10
+
+
+    ;-- Terminar
+    ;-- (bucle infinito)
+inf: jr inf
+
+    end $8000
+```
+
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/09-hello-world.png)
 
 
