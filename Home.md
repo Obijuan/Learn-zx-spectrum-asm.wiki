@@ -1080,4 +1080,14 @@ lineah_loop:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/14-test-tercios-lineas.png)
 
+Para poder acceder a las scanlines independientemente nos queda el último paso. En total hay 8 scanlines (3 bits) dentro de cada fila, pero por la disposicion extraña que tienen, estos 3 bits de scanlines están codificados en los bits 8,9 y 10. Por ello, el formato completo de la dirección es el siguiente:
+
+| Bit 15,14,13 | Bit 12,11 | Bit 10,9,8 | Bit 7,6,5 | Bit 4,3,2,1,0 |
+|--------------|-----------|------------|-----------|---------------|
+| 101          | TT        | SSS        | LLL       | CCCCC         |
+| Valor fijo   | Tercio    | Scanline   | Linea     | Columna       |
+
+Hay que hacer una rutina que establezca en HL el valor del scanline actual, dejando lo demás intacto
+La operación no es muy coplicada. Basta con poner a 0 los 3 bits de menor peso de H, y hacer un or con el numero de scanline
+
 
