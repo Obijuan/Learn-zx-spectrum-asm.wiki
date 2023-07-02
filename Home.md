@@ -899,3 +899,185 @@ lineah_loop:
 ```
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/13-test-tercios.png)
+
+Se aprecian perfectamente los 3 tercios. Con esta rutina ya se puede obtener la dirección base de cada tercio, y trabajar de manera independiente con ellos. 
+
+Ahora lo siguiente es obtener la dirección base (o el offset) correspondiente al número de línea del tercio actual. Vamos a suponer que estamos en el tercio inicial (0). Como hay 32 celdas (0x20), si sumamos 0x20 pasamos a la siguiente línea. Pero OJO! La linea siguiente está 8 scanlines por debajo de la actual
+
+Necesitamos una rutina para obtener el offset a partir del número de linea. El siguiente programa dibuja lineas horizontales en el comienzo de las líneas indicadas del primer tercio
+
+El numero de linea está codificado en la palabra de memoria en los bits 7,6 y 5:
+
+| Bit 7,6,5 | Bit 4,3,2,1,0 |
+|-----------|-----------|
+| LLL       | CCCCC     |
+| Numero linea| Columna |
+
+Es decir, que dentro del tercio actual, el byte bajo de HL contiene el numero de linea, desplazado 5 bits a la izquierda. Por tanto el cálculo que hay que hacer es desplazar L 5 bits a la izquierda
+
+* **04-tercio-linea.asm**
+
+```asm
+;-------------------------------------------------------------
+;-- Dibujar las lineas indicadas dentro del tercio actual
+;-------------------------------------------------------------
+
+;--- Puerto para establecer el color del Borde
+BORDER: EQU $FE
+
+
+    org $8000
+
+    ;--- Poner borde amarillo
+    ld a, 6
+    out (BORDER), a
+
+    ;-- Dibujar lineas de separacion entre los tercios, para
+    ;-- comprobar que las lineas siguientes estan ok
+    call split_tercios
+
+    ;-- HL: Obtener la direccion del tercio en cuestion
+    ld a,0  ;-- Tercio: 0
+    call dir_tercio
+
+    ;-- Pintar en diferentes lineas    
+
+    ;-- Indicar linea a pintar (0-7)
+    ld a,1
+    call offset_linea
+    call lineah
+
+    ld a,7
+    call offset_linea
+    call lineah
+
+    ld a,2
+    call offset_linea
+    call lineah
+    ret
+
+;---------------------------------------------------------
+;-- Dibujar las 3 lineas de separacion de los tercios 
+;---------------------------------------------------------
+split_tercios:
+
+    ;--- Linea de tercio 0
+    ld a,0
+    call dir_tercio
+    call lineah
+
+    ;-- Linea de tercio 1
+    ld a,1
+    call dir_tercio
+    call lineah
+
+    ;-- Linea de tercio 2
+    ld a,2
+    call dir_tercio
+    call lineah
+
+    ret
+
+;------------------------------------------------------------
+;-- OFFSET_LINEA: Obtener la nueva direccion correspondiente 
+;-- a la linea indicada en el tercio actual
+;--
+;-- ENTRADAS:
+;--   HL: Direccion base del tercio actual
+;--   A: Linea a dibujar (0-7)
+;--
+;-- SALIDA:
+;--   HL: Nueva direccion de la memoria de video
+;------------------------------------------------------------
+offset_linea:
+
+    ;-- Hay que desplazarlo 5 bits a la izquierda
+    add a,a
+    add a,a
+    add a,a
+    add a,a
+    add a,a
+
+    ;-- Esto es el nuevo byte bajo de HL
+    ld l,a
+
+    ret
+
+;------------------------------------------------------------
+;-- DIR_TERCIO: Obtener la direccion de memoria de un tercio
+;--
+;-- ENTRADA:
+;--   * A: Numero de tercio (0-2)
+;-- DEVUELVE:
+;--   * HL: Direccion de memoria
+;------------------------------------------------------------
+dir_tercio:
+    ;-- Desplazar A 3 bits a la izquierda, para colocar el tercio
+    add a,a  ; A = 2*A (Desplazamiento de 1 bit a la izquierda)
+    add a,a
+    add a,a
+
+    ;-- Añadir a A los 3 bits de mayor peso correspondientes
+    ;-- a la direccion de la memoria de video (010)
+    ld b,a
+    ld a, $40
+    or b   
+
+    ;-- Meter en HL la direccion de video
+    ld h,a
+    ld l,0
+
+    ret
+
+;------------------------------------------------------------
+;-- LINEAH: Pintar una linea horizontal
+;--
+;-- ENTRADAS:
+;--   * HL: Puntero a la memoria de video
+;-- MODIFICA:
+;--   * Registros AF, B
+;------------------------------------------------------------
+lineah:
+    ;-- Guardar direccion inicial
+    push hl
+
+    ;-- Guardar bc
+    push bc
+
+    ;-- Numero de bytes para completar una linea horizontal 
+    ld b, $20
+
+lineah_loop:
+    ld a, $ff
+    ld (hl), a
+
+    ;-- Pausa para ver la linea dibujarse
+    halt
+
+    ;-- Apuntar a la siguiente posicion
+    inc hl
+
+    ;-- Decrementar contador de bytes
+    dec b
+
+    ld a, b
+    or a
+
+    jr nz, lineah_loop
+
+    ;-- Recuperar bc
+    pop bc
+
+    ;-- Recuperar direccion inicial
+    pop hl
+
+    ;-- Retornar
+    ret
+
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/14-test-tercios-lineas.png)
+
+
