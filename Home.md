@@ -2221,3 +2221,28 @@ CLS:
 ```
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/24-test-CLS.png)
+
+### Webb: Desarrollo de una rutina de impresión
+
+En este capítulo del libro de David Webb se desarrolla una nueva rutina de impresión de caracteres, que es mucho más rápida que la llamada al sistema `rst 10h`
+
+El proceso está dividido en tres etapas:
+
+* **Etapa 1**: Obtener la dirección de los datos del caracter
+* **Etapa 2**: Copiar estos datos a la celda indicada
+* **Etapa 3**: Establecer los atributos de la celda
+
+Los atributos de los colores se definen así:  Verde, Rojo, Azul
+
+| Color   | Verde | Rojo | Azul | Valor |
+|---------|-------|------|------|-------|
+| Negro   |   0   |   0  |  0   |  0    |
+| Azul    |   0   |   0  |  1   |  1    |
+| Rojo    |   0   |   1  |  0   |  2    |
+| Magenta |   0   |   1  |  1   |  3    |
+| Verde   |   1   |   0  |  0   |  4    |
+| Cyan    |   1   |   0  |  1   |  5    |
+| Amarillo|   1   |   1  |  0   |  6    |
+| Blanco  |   1   |   1  |  1   |  7    |
+
+
