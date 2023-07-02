@@ -759,4 +759,34 @@ lineah_loop:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/12-test.png)
 
+## 2023-07-02
+
+En paralelo con el libro del zx-spectrum, voy a leer y practicar con los ejemplos que vienen en el libro "**Lenguaje Máquina avanzado para zx spectrum**", de David Webb
+
+### Webb: Direccionamiento de pantalla
+
+La pantalla del espectrum está formada por celdas de 8x8. En total hay 24 verticales y 32 horizontales (24x32 celdas)
+Por el término línea nos referimos a la coordenada y de la celda (0-23). Y por el término `Scanline` a las 24x8 sublíneas que componen las celdas. Cada celda tiene 8 Scanlines
+
+Una de las claves para pintar en cualquier posición es calcular la dirección de la memoria de vídeo a partir de las coordenadas en pantalla. Para ello necesitamos saber cómo avanzar desde una scanline a la siguiente, y a la inversa. Esta operación NO ES TRIVIAL en el Spectrum, ya que la relación NO ES LINEAL
+
+* Dirección memoria vídeo: 0x4000 - 0x5FFF. En total 6KB (de pixeles, más 2Kb para los atributos)
+
+La pantalla está dividida en 3 `tercios`. Cada tercio tiene 8 líneas (64 scanlines), y ocupa 2KB (0x800)
+
+| Tercio | Direccion | Dir binaria |
+|--------|-----------|-------------|
+|  0     | 0x4000    | 0100 0000 0000 0000 |
+|  1     | 0x4800    | 0100 1000 0000 0000 |
+|  2     | 0x5000    | 0101 0000 0000 0000 |
+
+Analizando las direcciones en binario vemos que todos los tercios comienzan por `010` (bits 15,14 y 13). Los bits 12 y 11 son los que indican el Tercio en el que estamos
+
+| Bit 15,14,13 | Bit 12,11 |
+|-----------|-----------|
+| 101       | TT        |
+| Valor fijo| Tercio    |
+
+Para ir fijando ideas voy a hacer programas de pruebas
+
 
