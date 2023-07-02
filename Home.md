@@ -1672,4 +1672,98 @@ CLS_DF:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/18-test-CLS-LOC.png)  
 
+#### Bala
 
+En este ejemplo se practica lo aprendido: aniación de una bala
+
+* **09-bullet.asm**
+
+```asm
+;----------------------------------------------------------------------------
+;-- Animación de una bala...
+;----------------------------------------------------------------------------
+
+;--- Puerto para establecer el color del Borde
+BORDER: EQU $FE
+
+
+    org $8000
+
+    ;-- Poner el borde amarillo
+    ld a, 6
+    out (BORDER), a
+
+init:
+    ;-- Posicion inicial
+    ld b, 10  ;-- B = Linea
+    ld c, 0  ;-- C = columna
+    call DF_LOC
+
+    ;-- Print AT
+    ld a, $FF
+    ld (hl), a
+
+    halt
+
+loop:
+
+    ;-- Guardar posicion actual
+    ld de, pos_old
+    ld a,l
+    ld (de), a
+
+    ;-- Obtener la nueva posicion
+    inc c
+
+     ;-- Si la bala ha llegado al final se termina
+    ld a,c
+    cp 32
+    jr z, fin
+
+    ;-- Imprimir la bala en la nueva posicion
+    call DF_LOC
+    ld a, $FF
+    ld (hl), a
+    push hl
+
+    ;-- Borrar la bala de la posicion anterior
+    ld de, pos_old
+    ld a, (de)
+    ld l,a
+    xor a       ;-- Escribir un 0
+    ld (hl), a
+
+    ;-- Recuperar posicion actual
+    pop hl
+   
+    ;-- Mini-pausa
+    halt
+    halt
+
+   jr loop
+    
+
+fin:
+   
+    ;-- Borrar la bala de la posicion anterior
+    ld de, pos_old
+    ld a, (de)
+    ld l,a
+    xor a       ;-- Escribir un 0
+    ld (hl), a
+
+    ;-- Hacer una pausa mayor
+    ld b,$40
+loop2:
+    halt
+    dec b
+    jr nz, loop2
+
+    ;-- Repetir
+    jr init
+
+;-- Guardar la posicion antigua 
+pos_old: defb 0
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/19-test-bullet.gif)
