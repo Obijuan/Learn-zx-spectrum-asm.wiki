@@ -2367,3 +2367,4 @@ next_row:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/25-test-PRINT1.png)
 
+Esta rutina es muy interesante porque la podemos usar para imprimir caracteres definidos por el usuario
