@@ -1601,3 +1601,21 @@ DF_LOC:
 ```
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/17-test-DF-LOC.png)
 
+#### Rutina CLS-DF
+
+La siguiente es una rutina para borrar la pantalla. Deja los atributos como están, simplemente se ponen todos los pixeles a 0. Lo que se hace es copiar un '0' a un bloque de x bytes a partir de la dirección 0x4000 usando la instrucción `ldir`
+
+Como cada tercio son 2K (0x800), Podemos sólo borrar los tercios indicados
+
+| Tercio | Dir    | Tamaño |
+|--------|--------|--------|
+|  0     | 0x4000 | 0x800  |
+|  1     | 0x4800 | 0x800  |
+|  2     | 0x5000 | 0x800  |
+
+Así, para borrar todos los tercios el tamaño a usar es 0x800 + 0x800 + 0x800 = 0x1800 (6Kb)
+
+
+
+
+* ***08-CLS-DF.asm***
