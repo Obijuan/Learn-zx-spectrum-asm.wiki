@@ -2744,3 +2744,7 @@ inf:
     end $8000
 ```
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/34-test-reto-1-8.png)
+
+Hay que observar cómo las letras B, H y o ahora se ponen de color rojo. Esto es debido a que los atributos son comunes para todos los píxeles de cada celda de 8x8
+
+
