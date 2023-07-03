@@ -2650,3 +2650,53 @@ inf:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/32-test-reto-1-6.png)
 
+### Reto 1-7: Lineas rojas debajo de B, H y o
+
+* **Reto**: Pintar 3 líneas rojas de 8 bits en la línea 2, debajo de los caracteres B, H y o
+
+Las líneas se encuentran en las posiciones de caracteres siguientes (x,y):  (0,2), (7,2) y (15,2)
+
+La codificacion de la línea está en el byte bajo de la dirección de memoria, en los 3 bits de mayor peso: LLLCCCCC
+
+* **25-reto-1-7-tres-lineas-B-H_o.asm**
+
+```asm
+;---------------------------------------------------------------------------
+;-- Reto 1-7: Pintar 3 líneas rojas de 8 bits en la línea 2, debajo de los
+;--           caracteres B, H y o
+;---------------------------------------------------------------------------
+
+    org $8000
+
+    ;-- Poner borde negro
+    ld a, 0
+    out ($FE), a
+
+    ;-- Linea debajo de B: (0,2)
+    ;-- LLLCCCCC = 010 00000 (Y=2, x=0)
+    ld a, $FF
+    ld ($4040),a
+
+    ;-- Linea debajo de H: (7,2)
+    ;-- LLLCCCCC = 010 00111 = 0100 0111 = 47
+    ld ($4047),a
+
+    ;-- Linea debajo de o: (15,2)
+    ;-- LLLCCCCC = 010 01111 = 0100 1111 = 4F
+    ld ($404F),a
+
+    ;-- Atributos
+    ld a,$3a
+    ld ($5840), a  ;-- Linea B
+    ld ($5847), a  ;-- Linea H
+    ld ($584F), a  ;-- Linea o
+
+    ;-- Bucle infinito
+inf:
+    jr inf
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/33-test-reto-1-7.png)
+
