@@ -2851,9 +2851,36 @@ inf:
 ```
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/36-test-reto-1-10.png)
 
-
-
-
-
 ### Reto 1-11: sprite 8x8 en posicion (0,0)
+
+Llega el momento de hacer el primer sprite. Comenzamos por uno pequeño de 8x8. Para dibujarlo podemos usar inkscape, activando el snap a las guías:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/images/sprite-cocoball.png)
+
+Los valores que definen este sprite son:
+
+* 01111100 = 7C
+* 10000010 = 82
+* 10101010 = AA
+* 10101010 = AA
+* 10000010 = 82
+* 10000010 = 82
+* 01111100 = 7C
+* 00000000 = 00
+
+Esta es la otra versión, similar pero con relleno:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/images/sprite-cocoball2.png)
+
+Valores:
+
+* 0111 1100 = 7C
+* 1111 1110 = FE
+* 1101 0110 = D6
+* 1101 0110 = D6
+* 1111 1110 = FE
+* 1111 1110 = FE
+* 0111 1100 = 7C
+* 0000 0000 = 00
+
 
