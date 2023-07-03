@@ -2749,3 +2749,7 @@ Hay que observar cómo las letras B, H y o ahora se ponen de color rojo. Esto es
 
 ### Reto 1-9: Linea roja vertical de 4 pixeles en posicion (0,0)
 
+### Reto 1-10: Bandera cyan-amarilla de 8x4
+
+### Reto 1-11: sprite 8x8 en posicion (0,0)
+
