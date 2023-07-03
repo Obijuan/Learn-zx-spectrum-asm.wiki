@@ -2527,3 +2527,50 @@ inf:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/30-test-reto-1-4.png)
 
+### Reto 1-5: Linea horizontal de 16 pixeles
+
+* **Reto**: Dibujar una línea de 16 pixeles de anchura, que vaya desde la posicion (0,0) hasta (15,0). La primera mitad de color rojo y la otra mitad amarilla (dejar el fondo azul)
+
+Una linea de 8 pixeles consecuivos se corresponde con el valor binario: 11111111, es decir, $FF. Este valor hay que escribirlo en la dirección 0x4000 y en 0x5800 sus atributos correspondientes
+
+Para pintar en los pixeles que están a la derecha hay que hacerlo en la posición de memoria siguiente: 0x4001 y sus atributos en 0x5801
+
+* **22-Reto-1-5-linea-16.asm**
+
+```asm
+;---------------------------------------------------------------------
+;-- Reto 1-5: Pintar linea horizontal de 16 pixeles y dos colores
+;--   (rojo y amarillo)
+;---------------------------------------------------------------------
+
+    org $8000
+
+    ;-- Poner borde azul
+    ld a, 1
+    out ($FE), a
+
+    ;-- Dibujar primer mitad de la linea (8 bits)
+    ld a,$ff
+    ld ($4000),a
+
+    ;-- Dibujar segunda mita de la linea (8 bits)
+    ld ($4001),a
+
+    ;-- Primer segmento rojo (sobre fondo azul)
+    ld a, $0a
+    ld ($5800), a
+
+    ;-- Segundo segmento amarillo (fondo azul)
+    ld a, $0E
+    ld ($5801), a
+
+    ;-- Bucle infinito
+inf:
+    jr inf
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/31-test-reto-1-5.png)
+
+
