@@ -2962,4 +2962,12 @@ inf:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/37-test-reto-1-11.png) 
 
+### Reto 1-12: sprite 8x8: Dado, en posicion (x=10, y=15)
+
+En este reto se trata de hacer el mismo sprite del curso [DEZ80](https://github.com/Obijuan/DEZ80/wiki/DEZ80:-Nivel-1#actividad-4-dibujar-un-dado) del profesor Fran Gallego, pero para el Spectrum. Esta es la imagen:
+
+![](https://github.com/Obijuan/DEZ80/raw/main/Wiki/Nivel-01/Video-10-1.P11/act-4-2.png)
+
+Se puede implementar de varias formas, pero voy a usar la tinta para el cuerpo del dado y el fondo para los puntos del número 5. Tinta amarilla y papel rojo
+
 
