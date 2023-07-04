@@ -3238,7 +3238,7 @@ wait_100ms:
 
 Si sólo se utiliza una instrucción `halt`, el movimiento del pixel es muy rápido, y como sólo se mueve por 4 posiciones es mejor ralentizarlo llamando varias veces a halt. He creado una rutina que ejecuta 5 halts, generando una pausa de unos 100ms aproximadamente.
 
-Esta es al animación del pixel
+Esta es la animación del pixel
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/32-reto-2-1-pixel-x4.gif)
 
