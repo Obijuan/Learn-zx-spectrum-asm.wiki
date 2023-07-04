@@ -3747,4 +3747,6 @@ wait:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/37-reto-2-5-disparo-x8.gif)
 
+#### Reto 2.6: Barra de progreso de 32 bits
+
 
