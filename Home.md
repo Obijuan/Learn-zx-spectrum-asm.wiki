@@ -3389,4 +3389,7 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/34-reto-2-3-barra-progreso.gif)
 
+#### Reto 2.4: Animar un sprite de 8x8
+
+
 
