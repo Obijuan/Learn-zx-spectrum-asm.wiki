@@ -3659,3 +3659,5 @@ wait_100ms:
 
 El resultado es el mismo que en la animación anterior
 
+#### Reto 2.5: Disparo laser con avance de 8 píxeles
+
