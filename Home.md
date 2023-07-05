@@ -3970,4 +3970,11 @@ Para comprobar que la función plotx() funciona correctamente se hace una animac
 Ahora ampliamos la rutina de posicionamiento plotx() para permitir dibujar un pixel en cualquiera de las 256 posiciones del primer scanline...
 Como ejemplo vamos a animar un pixel para que se mueva en esta primera línea... 
 
+En total, en cada scanline hay 256 píxeles, desde el pixel 0 al 255. Es una coordenada x de 8 bits, que se descompone en dos campos. Uno de 5 bits: la celda, y otro de 3 bits (el pixel dentro de la celda)
+
+| b7 | b6 | b5 | b4 | b3 | b2 | b1 | b0 |
+|----|----|----|----|----|----|----|----|
+|  C |  C | C  |  C |  C | P  | P  |  P |
+
+Con el primer campo, CCCCC, se calcula la dirección base de la memoria de vídeo, y con el segundo PPP se pinta el pixel en esa celda
 
