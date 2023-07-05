@@ -3835,4 +3835,30 @@ wait:
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/38-reto-2-6-barra-x40.gif)
 
 
+## 2023-07-05
+
+### Experimentos
+
+Antes de continuar con los retos, voy a hacer algunos experimentos por mi cuenta. Quiero aprender a trabajar a nivel de pixeles...
+
+#### Posicionamiento x de pixel en la celda (0,0)
+
+Voy a empezar por resolver el problema de cómo posicionar un pixel en la primera celda, en cualquiera de sus posicones horizontales de la primera scanline. Esta rutina la voy a llamar plotx(p). Como argumento se le pasa la posición del pixel en esa celda: 0-7
+
+| b7    | b6    | b5    | b4    | b3    | b2    | b1    | b0    |
+|-------|-------|-------|-------|-------|-------|-------|-------|
+| pos 0 | pos 1 | pos 2 | pos 3 | pos 4 | pos 5 | pos 6 | pos 7 |
+
+Así por ejemplo, si hacemos plox(0), se escribe un pixel en la primera posición (0,0):
+
+* plotx(0): 1 0 0 0 0 0 0 0
+* plotx(1): 0 1 0 0 0 0 0 0
+* plotx(2): 0 0 1 0 0 0 0 0 
+* plotx(3): 0 0 0 1 0 0 0 0
+* ...
+* plotx(7): 0 0 0 0 0 0 0 1
+
+En esta primera versión se borra lo que haya (se pone el pixel y el resto se dejan a cero). En las siguientes versiones se permitirá situar el pixel junto al resto de elementos
+
+
 
