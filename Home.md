@@ -3965,4 +3965,9 @@ Para comprobar que la función plotx() funciona correctamente se hace una animac
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/39-plotx-scan1-celda-0-0.gif)  
 
+#### Posicionamiento x de pixel en cualquier posición 0-255 del primer scanline
+
+Ahora ampliamos la rutina de posicionamiento plotx() para permitir dibujar un pixel en cualquiera de las 256 posiciones del primer scanline...
+Como ejemplo vamos a animar un pixel para que se mueva en esta primera línea... 
+
 
