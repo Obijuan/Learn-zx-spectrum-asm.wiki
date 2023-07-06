@@ -4135,3 +4135,7 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/40-plotx-scan1.gif)  
 
+## 2023-07-06
+
+#### Posicionamiento Y de pixel en la primera celda (0,0)
+
