@@ -4567,4 +4567,6 @@ En esta **animación** se muestra el funcionamiento. La demo se ha restringido s
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/42-plot.gif) 
 
+#### Partícula de 1 pixel confinada en celda 0,0
+
 
