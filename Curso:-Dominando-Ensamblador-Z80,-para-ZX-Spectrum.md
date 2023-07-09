@@ -21,6 +21,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 2.2: Animar un pixel (8 posiciones)](#reto-22-animar-un-pixel-8-posiciones)  
   * [Reto 2.3: Animar una barra de progreso (8 posiciones)](#reto-23-animar-una-barra-de-progreso-8-posiciones)  
   * [Reto 2.4: Animar un sprite de 8x8](#reto-24-animar-un-sprite-de-8x8)  
+  * [Reto 2.5: Disparo laser con avance de 8 píxeles]()  
 
 
 # Nivel 1
@@ -1310,4 +1311,92 @@ wait_100ms:
 ```
 
 El resultado es el mismo que en la animación anterior
+
+## Reto 2.5: Disparo laser con avance de 8 píxeles
+
+* **37-Reto-2-5-disparo-x8.asm**
+
+```asm
+;---------------------------------------------------------------------------
+;-- Reto 2-5: Disparo láser con avance de 8 píxeles
+;---------------------------------------------------------------------------
+
+    org $8000
+
+start:
+    ;-- Posiciones a avanzar la bala
+    ld b,20
+
+    ;-- Puntero a la posicion de la bala
+    ld hl, $4000
+
+    ;-- Puntero a los atributos de la bala
+    ld de, $5800
+
+    ;-- Dibujar la bala inicial
+    ld a, $FF
+    ld (hl), a
+
+    ;-- Atributos
+    ld a, $3a
+    ld (de), a
+
+    call wait
+
+bucle:
+
+    ;-- Borrar la bala
+    ld a, 0
+    ld (hl), a
+
+    ;-- Incrementar posicion y puntero de los atributos
+    inc hl
+    inc de
+
+    ;-- Dibujar la bala
+    ld a, $FF
+    ld (hl), a
+
+    ;-- Atributos
+    ld a, $3a
+    ld (de), a
+
+    call wait
+
+    ;-- Repetir
+    djnz bucle
+
+    ;-- Borrar la bala
+    ld a,0
+    ld (hl), a
+
+    ;-- Espera mayor
+    call wait
+    call wait
+    call wait
+    call wait
+    call wait
+    call wait
+
+    jp start
+
+
+;---------------------------------------------------------------------------------
+;-- Wait 
+;--
+;--  Se espera a que lleguen N frames. Cada frame llega a los 20ms, por lo que
+;--  se hace una espera de unos 100ms
+;---------------------------------------------------------------------------------
+wait:
+
+    halt  ;-- 20ms
+    halt  ;-- 20ms
+    halt
+    halt
+    ret 
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/37-reto-2-5-disparo-x8.gif)
 
