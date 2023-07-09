@@ -24,6 +24,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 2.5: Disparo laser con avance de 8 píxeles](#reto-25-disparo-laser-con-avance-de-8-p%C3%ADxeles)  
   * [Reto 2.6: Barra de progreso de 40 bits](#reto-26-barra-de-progreso-de-40-bits)  
   * [Experimentos](#experimentos)  
+    * [Posicionamiento x de pixel en la celda (0,0)](#posicionamiento-x-de-pixel-en-la-celda-00)  
 
 
 # Nivel 1
