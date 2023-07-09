@@ -844,3 +844,75 @@ DF_LOC:
     end $8000
 ```
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/17-test-DF-LOC.png)
+
+## Rutina CLS-DF
+
+La siguiente es una rutina para borrar la pantalla. Deja los atributos como están, simplemente se ponen todos los pixeles a 0. Lo que se hace es copiar un '0' a un bloque de x bytes a partir de la dirección 0x4000 usando la instrucción `ldir`
+
+Como cada tercio son 2K (0x800), Podemos sólo borrar los tercios indicados
+
+| Tercio | Dir    | Tamaño |
+|--------|--------|--------|
+|  0     | 0x4000 | 0x800  |
+|  1     | 0x4800 | 0x800  |
+|  2     | 0x5000 | 0x800  |
+
+Así, para borrar todos los tercios el tamaño a usar es 0x800 + 0x800 + 0x800 = 0x1800 (6Kb)
+
+* ***08-CLS-DF.asm***
+
+```asm
+;----------------------------------------------------------------------------
+;-- Prueba de la subrutina CLS-DF
+;----------------------------------------------------------------------------
+
+;--- Puerto para establecer el color del Borde
+BORDER: EQU $FE
+
+
+    org $8000
+
+    ;-- Poner el borde amarillo
+    ld a, 6
+    out (BORDER), a
+
+    ;-- Borrar todos los tercios
+    call CLS_DF
+
+    ;-- No retornamos para que se vea la pantalla limpia
+inf:
+    jr inf
+
+
+;---------------------------------------------------------------------------
+;- CLS_DF: Borrar la pantalla
+;---------------------------------------------------------------------------
+CLS_DF:
+
+    ld hl, $4000   ;-- Puntero al comienzo memoria video
+
+    ;-- Indicar cuantos bytes por encima hay que rellenar
+    ;-- Queremos llegar hasta la dir $57FF ($4000 + 17FF)
+    ld bc, $17FF
+    ;-- Byte a usar de relleno: 0
+    ;-- Se podria usar: LD (HL), 0 PERO como L es 0, es más rápido
+    ;-- (y ocupa menos) esta instruccion LD (HL),L
+    ld (hl), l
+
+    ;-- En DE ponemos la direccion destino para copiar de ($4000)
+    ;-- a ($4001)
+    ld d,h
+    ld e,1
+
+    ;-- La instrucción ldir repite esta operación BC veces
+    ;-- (Incrementa DE y HL, y decrementa BC hasta que llega a 0)
+    ldir 
+
+    ;-- Terminar
+    ret
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/18-test-CLS-LOC.png)  
+
