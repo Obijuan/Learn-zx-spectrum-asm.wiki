@@ -20,7 +20,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 2.1: Animar un pixel](#reto-21-animar-un-pixel)  
   * [Reto 2.2: Animar un pixel (8 posiciones)](#reto-22-animar-un-pixel-8-posiciones)  
   * [Reto 2.3: Animar una barra de progreso (8 posiciones)](#reto-23-animar-una-barra-de-progreso-8-posiciones)  
-  * [#### Reto 2.4: Animar un sprite de 8x8]()  
+  * [Reto 2.4: Animar un sprite de 8x8]()  
 
 
 # Nivel 1
