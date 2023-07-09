@@ -7,6 +7,7 @@ Experimentos y ejemplos del libro **Lenguaje Máquina avanzado para ZX Spectrum*
 * [1. Direccionamiento de pantalla](#1-direccionamiento-de-pantalla)  
   * [Rutina DF-LOC](#rutina-df-loc)  
   * [Rutina CLS-DF](#rutina-cls-df)  
+  * [Bala](#bala)  
 
 # 1. Direccionamiento de pantalla
 
