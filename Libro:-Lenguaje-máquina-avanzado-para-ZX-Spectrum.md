@@ -14,6 +14,7 @@ Experimentos y ejemplos del libro **Lenguaje Máquina avanzado para ZX Spectrum*
   * [Rutina LOCATE](#locate)  
   * [Rutina CLSATT](#rutina-clsatt)  
   * [Rutina CLS](#rutina-cls)  
+* [2. Desarrollo de una rutina de impresión](#2-desarrollo-de-una-rutina-de-impresi%C3%B3n)  
 
 # 1. Direccionamiento de pantalla
 
