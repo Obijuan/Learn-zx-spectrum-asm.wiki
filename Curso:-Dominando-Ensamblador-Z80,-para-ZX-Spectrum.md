@@ -12,6 +12,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-7: Lineas rojas debajo de B, H y o](#reto-1-7-lineas-rojas-debajo-de-b-h-y-o)  
   * [Reto 1-8: Lineas rojas encima de B, H y o (linea 1)](#reto-1-8-lineas-rojas-encima-de-b-h-y-o-linea-1)  
   * [Reto 1-9: Linea roja vertical de 4 pixeles en posicion (x=7, y=0)](#reto-1-9-linea-roja-vertical-de-4-pixeles-en-posicion-x7-y0)  
+  * [Reto 1-10: Bandera cyan-amarilla de 8x4]()  
 
 # Nivel 1
 
@@ -440,4 +441,58 @@ inf:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/35-test-reto-1-9.png)
 
+## Reto 1-10: Bandera cyan-amarilla de 8x4
+
+En este reto se dibuja el primer sprite... muy simple
+
+* **28-reto-1-10-bandera.asm**
+
+```asm
+;---------------------------------------------------------------------------
+;-- Reto 1-10: Bandera cyan-amarilla, de 8x4
+;---------------------------------------------------------------------------
+
+    org $8000
+
+    ;-- El sprite a dibujar ocupa 4bits de la primera celda, con atributos
+    ;-- de tinta cyan y fondo blanco y 4 bits de la segunda celda, con
+    ;-- atributos de tinta amarilla y fondo blanco
+    ;-- Este es el sprite en blanco y negro:
+    ;--
+    ;-- Celda 0   Celda 1
+    ;--
+    ;-- 00001111  11110000  = 0F F0
+    ;-- 00001111  11110000  = 0F F0
+    ;-- 00001111  11110000  = 0F F0
+    ;-- 00001111  11110000  = 0F F0
+
+    ;-- El byte bajo de las direcciones (LLLCCCCC) es 00 ya que es la primera
+    ;-- linea (0) y columnas 0 y 1
+    ;-- El byte alto es: 01000SSS, con scanlines de 000,001,010,011
+    ;-- Direcciones:
+    ;--   $4000 $4001
+    ;--   $4100 $4101
+    ;--   $4200 $4200
+    ;--   $4300 $4300
+    ld hl, $F00F
+    ld ($4000), hl
+    ld ($4100), hl
+    ld ($4200), hl
+    ld ($4300), hl
+    
+    ;-- Atributos. Parte cyan
+    ;-- 00 111 101 = 0011 1101 = 3D
+
+    ;-- Atributos. Parte amarilla
+    ;-- 00 111 110 = 0011 1110 = 3E
+    ld hl,$3e3d
+    ld ($5800), hl
+
+    ;-- Bucle infinito
+inf:
+    jr inf
+
+    end $8000
+```
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/36-test-reto-1-10.png)
 
