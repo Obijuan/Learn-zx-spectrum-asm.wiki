@@ -7,7 +7,7 @@
   * [Escritura en la memoria de pantalla](#escritura-en-la-memoria-de-pantalla)   
     * [Impresión de caracteres](#impresi%C3%B3n-de-caracteres)  
   * [Subrutinas en ROM](#subrutinas-en-rom)  
-    * [Locate](#locate)   
+    * [LOCATE](#locate)   
     * [CLS](#cls)  
 
 # Introducción
