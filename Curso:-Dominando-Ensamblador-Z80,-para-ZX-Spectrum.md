@@ -17,7 +17,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-12: sprite 8x8: Dado, en posicion (x=10, y=15)](#reto-1-12-sprite-8x8-dado-en-posicion-x10-y15)  
   * [Reto 1-13: sprite 16x16 en posicion (x=10, y=15)](#reto-1-13-sprite-16x16-en-posicion-x10-y15
 * [Nivel 2](#nivel-2)   
-  * [Reto 2.1: Animar un pixel]()  
+  * [Reto 2.1: Animar un pixel](#reto-21-animar-un-pixel)  
 
 
 # Nivel 1
