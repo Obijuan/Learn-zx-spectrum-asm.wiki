@@ -25,6 +25,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 2.6: Barra de progreso de 40 bits](#reto-26-barra-de-progreso-de-40-bits)  
   * [Experimentos](#experimentos)  
     * [Posicionamiento x de pixel en la celda (0,0)](#posicionamiento-x-de-pixel-en-la-celda-00)  
+    * [Posicionamiento x de pixel en cualquier posición 0-255 del primer scanline](#posicionamiento-x-de-pixel-en-cualquier-posici%C3%B3n-0-255-del-primer-scanline)  
 
 
 # Nivel 1
