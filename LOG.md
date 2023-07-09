@@ -1,8 +1,6 @@
 # LOG
 Experimentos y log de aprendizaje del ensamblador del Z80 para el ZX-Spectrum
 
-### Webb: Desarrollo de una rutina de impresión
-
 ## 2023-07-03
 
 Antes de seguir con el libro de Juan Antonio, voy a hacer más experimentos sencillos de pintado de sprites, al estilo del nivel 1 del curso de Fran Gallego. Lo dejé documentado en este enlace: https://github.com/Obijuan/DEZ80/wiki/DEZ80:-Nivel-1
