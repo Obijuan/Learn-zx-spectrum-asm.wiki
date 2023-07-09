@@ -776,4 +776,16 @@ lineah_loop:
 
 ## Paso 1: Dibujando por pantalla
 
+* **Memoria de vídeo**: 0x4000 - 0x57FF
+* **Pixeles**: 256 * 192
+* **Celdas**: 32 x 24
+
+El formato de las direcciones es:
+
+* **010T-TSSS-LLLC-CCCC**
+  * **TT**: Tercio (0-2)
+  * **SSS**: Scanline (0-7)
+  * **LLL**: Línea (0-7)
+  * **CCCCC**: Columna (0-31)
+
 
