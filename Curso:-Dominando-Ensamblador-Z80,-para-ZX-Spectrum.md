@@ -10,6 +10,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-5: Linea horizontal de 16 pixeles](#reto-1-5-linea-horizontal-de-16-pixeles)  
   * [Reto 1-6: Lineas rojas en izquierda, centro y derecha](#reto-1-6-lineas-rojas-en-izquierda-centro-y-derecha)  
   * [Reto 1-7: Lineas rojas debajo de B, H y o](#reto-1-7-lineas-rojas-debajo-de-b-h-y-o)  
+  * [Reto 1-8: Lineas rojas encima de B, H y o (linea 1)]()  
 
 # Nivel 1
 
@@ -342,3 +343,49 @@ inf:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/33-test-reto-1-7.png)
 
+## Reto 1-8: Lineas rojas encima de B, H y o (linea 1)
+
+Es igual que el reto anterior, pero posicionando las líneas en la fila 1 (en vez de la 2)
+
+* **26-reto-1-8-tres-lineas-B-H-o.asm**
+
+```asm
+;---------------------------------------------------------------------------
+;-- Reto 1-8: Pintar 3 líneas rojas de 8 bits en la línea 2, encima de los
+;--           caracteres B, H y o
+;---------------------------------------------------------------------------
+
+    org $8000
+
+    ;-- Poner borde negro
+    ld a, 0
+    out ($FE), a
+
+    ;-- Linea encima de B: (0,1)
+    ;-- LLLCCCCC = 001 00000 (Y=1, x=0)
+    ld a, $FF
+    ld ($4020),a
+
+    ;-- Linea encima de H: (7,1)
+    ;-- LLLCCCCC = 001 00111 = 0010 0111 = 27
+    ld ($4027),a
+
+    ;-- Linea encima de o: (15,1)
+    ;-- LLLCCCCC = 001 01111 = 0010 1111 = 2F
+    ld ($402F),a
+
+    ;-- Atributos
+    ld a,$3a
+    ld ($5820), a  ;-- Linea B
+    ld ($5827), a  ;-- Linea H
+    ld ($582F), a  ;-- Linea o
+
+    ;-- Bucle infinito
+inf:
+    jr inf
+
+    end $8000
+```
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/34-test-reto-1-8.png)
+
+Hay que observar cómo las letras B, H y o ahora se ponen de color rojo. Esto es debido a que los atributos son comunes para todos los píxeles de cada celda de 8x8
