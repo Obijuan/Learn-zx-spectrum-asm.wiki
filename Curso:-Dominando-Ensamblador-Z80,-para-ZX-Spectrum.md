@@ -29,7 +29,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
     * [Posicionamiento Y de pixel en la primera celda (0,0)](#posicionamiento-y-de-pixel-en-la-primera-celda-00)  
     * [Rutina de Plot(x,y)](#rutina-de-plotxy)  
     * [Partícula de 1 pixel confinada en celda 0,0](#part%C3%ADcula-de-1-pixel-confinada-en-celda-00)  
-    * [Dos particulas confinadas]()  
+    * [Dos particulas confinadas](#dos-particulas-confinadas)   
 
 
 # Nivel 1
