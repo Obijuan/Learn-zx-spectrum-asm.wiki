@@ -4858,6 +4858,7 @@ wait:
 
 #### Dos particulas confinadas
 
+Ahora es el momento de extender el movimiento de la partícula a dos
 
-
+* **44-particulas-2.asm**
 
