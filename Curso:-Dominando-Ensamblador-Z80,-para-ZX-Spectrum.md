@@ -18,6 +18,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-13: sprite 16x16 en posicion (x=10, y=15)](#reto-1-13-sprite-16x16-en-posicion-x10-y15
 * [Nivel 2](#nivel-2)   
   * [Reto 2.1: Animar un pixel](#reto-21-animar-un-pixel)  
+  * [Reto 2.2: Animar un pixel (8 posiciones)]()  
 
 
 # Nivel 1
@@ -890,4 +891,66 @@ Si sólo se utiliza una instrucción `halt`, el movimiento del pixel es muy ráp
 Esta es la animación del pixel
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/32-reto-2-1-pixel-x4.gif)
+
+## Reto 2.2: Animar un pixel (8 posiciones)
+
+El reto es casi el mismo, pero moviendo el pixel por las 8 posiciones de la primera celda. En vez de escribir 8 valores diferentes, vamos a partir del valor 0x80 y lo rotamos hacia la derecha usando la instrucción `rrca`
+
+El código es ahora mucho más compacto
+
+* **33-Reto-2-2-pixel-x8.asm**
+
+```asm
+;---------------------------------------------------------------------------
+;-- Reto 2-2: Animacion de un pixel a lo largo de 8 posiciones
+;---------------------------------------------------------------------------
+
+    org $8000
+
+
+    ;-- Esperar a que el frame actual termine
+    halt
+
+    ;-- Fijar los atributos de la primera celda
+    ;-- Fondo: blanco, tinta: roja
+    ld a, $3a
+    ld ($5800),a
+
+    ;-- Valor inicial: 0x80
+    ld a, $80
+
+bucle:
+
+    ;-- Mostrar pixel en posicion actual
+    ld ($4000), a
+    call wait_100ms
+
+    ;-- Desplazar A un bit a la derecha
+    rrca
+
+    ;-- Repetir
+    jr bucle
+
+;---------------------------------------------------------------------------------
+;-- Wait 100ms
+;--
+;--  Se espera a que lleguen 5 frames. Cada frame llega a los 20ms, por lo que
+;--  se hace una espera de unos 100ms
+;---------------------------------------------------------------------------------
+wait_100ms:
+
+    halt  ;-- 20ms
+    halt  ;-- 20ms
+    halt  ;-- 20ms
+    halt  ;-- 20ms
+    halt  ;-- 20ms
+    ret 
+
+    end $8000
+
+```
+
+En esta animación se muestra el resultado:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/33-reto-2-2-pixel-x8.gif)
 
