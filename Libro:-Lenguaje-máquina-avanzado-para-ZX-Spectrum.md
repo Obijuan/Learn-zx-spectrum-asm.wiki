@@ -4,6 +4,8 @@ Experimentos y ejemplos del libro **Lenguaje Máquina avanzado para ZX Spectrum*
 
 # Contenido
 
+* [1. Direccionamiento de pantalla](#1-direccionamiento-de-pantalla)  
+
 # 1. Direccionamiento de pantalla
 
 La pantalla del espectrum está formada por celdas de 8x8. En total hay 24 verticales y 32 horizontales (24x32 celdas)
