@@ -13,6 +13,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-8: Lineas rojas encima de B, H y o (linea 1)](#reto-1-8-lineas-rojas-encima-de-b-h-y-o-linea-1)  
   * [Reto 1-9: Linea roja vertical de 4 pixeles en posicion (x=7, y=0)](#reto-1-9-linea-roja-vertical-de-4-pixeles-en-posicion-x7-y0)  
   * [Reto 1-10: Bandera cyan-amarilla de 8x4](#reto-1-10-bandera-cyan-amarilla-de-8x4)  
+  * [Reto 1-11: sprite 8x8 en posicion (0,0)]()
 
 # Nivel 1
 
@@ -496,3 +497,113 @@ inf:
 ```
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/36-test-reto-1-10.png)
 
+## Reto 1-11: sprite 8x8 en posicion (0,0)
+
+Llega el momento de hacer el primer sprite. Comenzamos por uno pequeño de 8x8. Para dibujarlo podemos usar inkscape, activando el snap a las guías:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/images/sprite-cocoball.png)
+
+Los valores que definen este sprite son:
+
+* 01111100 = 7C
+* 10000010 = 82
+* 10101010 = AA
+* 10101010 = AA
+* 10000010 = 82
+* 10000010 = 82
+* 01111100 = 7C
+* 00000000 = 00
+
+Esta es la otra versión, similar pero con relleno:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/images/sprite-cocoball2.png)
+
+Valores:
+
+* 0111 1100 = 7C
+* 1111 1110 = FE
+* 1101 0110 = D6
+* 1101 0110 = D6
+* 1111 1110 = FE
+* 1111 1110 = FE
+* 0111 1100 = 7C
+* 0000 0000 = 00
+
+* **29-Reto-1-11-sprite-cocoball-2.asm**
+
+```asm
+;---------------------------------------------------------------------------
+;-- Reto 1-10: Bandera cyan-amarilla, de 8x4
+;---------------------------------------------------------------------------
+
+;-- Sprite: Cocoball-1
+;--
+;-- 01111100 = 7C
+;-- 10000010 = 82
+;-- 10101010 = AA
+;-- 10101010 = AA
+;-- 10000010 = 82
+;-- 10000010 = 82
+;-- 01111100 = 7C
+;-- 00000000 = 00
+
+;-- Sprite: Cocoball-2
+;--
+;-- 0111 1100 = 7C
+;-- 1111 1110 = FE
+;-- 1101 0110 = D6
+;-- 1101 0110 = D6
+;-- 1111 1110 = FE
+;-- 1111 1110 = FE
+;-- 0111 1100 = 7C
+;-- 0000 0000 = 00
+
+    org $8000
+
+    
+    ;--- Dibujar el Sprite en la posicion (0,0)
+    ld a, $7C
+    ld ($4000), a
+    ld a, $82
+    ld ($4100), a
+    ld a, $AA
+    ld ($4200), a
+    ld ($4300), a
+    ld a, $82
+    ld ($4400), a
+    ld ($4500), a
+    ld a,$7C
+    ld ($4600), a
+    ld a,$00
+    ld ($4700), a
+
+    ;-- Dibujar otro Sprite (cocoball-2) en la posicion (2,0)
+    ld a, $7C
+    ld ($4002), a
+    ld a, $FE
+    ld ($4102), a
+    ld a, $D6
+    ld ($4202), a
+    ld ($4302), a
+    ld a, $FE
+    ld ($4402), a
+    ld ($4502), a
+    ld a,$7C
+    ld ($4602), a
+    ld a,$00
+    ld ($4702), a
+    
+    ;-- Atributos. Fondo blanco, color azul
+    ;-- 00 111 001 = 0011 1001 = 39
+    ld a, $39
+    ld ($5800),a
+    ld ($5802),a 
+
+    ;-- Bucle infinito
+inf:
+    jr inf
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/37-test-reto-1-11.png) 
