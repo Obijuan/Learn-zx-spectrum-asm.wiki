@@ -9,7 +9,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-4: Pinta cuatro pixeles rojos en (1,0), (3,0), (5,0) y (7,0)](#reto-1-4-pinta-cuatro-pixeles-rojos-en-10-30-50-y-70)  
   * [Reto 1-5: Linea horizontal de 16 pixeles](#reto-1-5-linea-horizontal-de-16-pixeles)  
   * [Reto 1-6: Lineas rojas en izquierda, centro y derecha](#reto-1-6-lineas-rojas-en-izquierda-centro-y-derecha)  
-  * [Reto 1-7: Lineas rojas debajo de B, H y o]()  
+  * [Reto 1-7: Lineas rojas debajo de B, H y o](#reto-1-7-lineas-rojas-debajo-de-b-h-y-o)  
 
 # Nivel 1
 
