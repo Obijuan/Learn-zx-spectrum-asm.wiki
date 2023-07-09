@@ -2508,7 +2508,7 @@ wait:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/43-particula-celda.gif)
 
-## Dos particulas confinadas
+### Dos particulas confinadas
 
 Ahora es el momento de extender el movimiento de la partícula a dos. La clave está en que ahora se definen los datos de la particula en una estructura y se hacen funciones para trabajar con esas estructuras
 
@@ -2864,3 +2864,9 @@ wait:
 Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/44-particulas-2.gif)
+
+### TODO
+
+https://github.com/Obijuan/DEZ80/wiki/DEZ80:-Nivel-2#reto-22-trampa
+
+
