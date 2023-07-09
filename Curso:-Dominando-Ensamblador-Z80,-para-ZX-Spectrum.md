@@ -15,6 +15,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-10: Bandera cyan-amarilla de 8x4](#reto-1-10-bandera-cyan-amarilla-de-8x4)  
   * [Reto 1-11: sprite 8x8 en posicion (0,0)](#reto-1-11-sprite-8x8-en-posicion-00)  
   * [Reto 1-12: sprite 8x8: Dado, en posicion (x=10, y=15)](#reto-1-12-sprite-8x8-dado-en-posicion-x10-y15)  
+  * [Reto 1-13: sprite 16x16 en posicion (x=10, y=15)]()  
 
 # Nivel 1
 
@@ -685,5 +686,126 @@ inf:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/38-test-reto-1-12.png)  
 
-https://github.com/Obijuan/Learn-zx-spectrum-asm/wiki/Curso:-Dominando-Ensamblador-Z80,-para-ZX-Spectrum#reto-1-12-sprite-8x8-dado-en-posicion-x10-y15
+## Reto 1-13: sprite 16x16 en posicion (x=10, y=15)
+
+Como último reto vamos a hacer un sprite de 16x16 (4 celdas) situado en la posicion x=10, y=15. El sprite a hacer es el mismo que utilizamos en el curso DEZ80: Un bit '1' corriendo hacia la derecha, pero adaptado a los colores del spectrum
+
+![](https://github.com/Obijuan/DEZ80/raw/main/Wiki/Nivel-01/Video-11-1.P12/desafio-2.png)
+
+Este es el sprite 16x16:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/40-test-reto-1-13.png)
+
+* **31-retro-1-13-sprinte-16x16.asm**
+
+```asm
+;---------------------------------------------------------------------------
+;-- Reto 1-13: Sprite 16x16 en posicion 10,15
+;---------------------------------------------------------------------------
+
+;-- 00000000 = 00  ;-- 00000000 = 00  
+;-- 00000000 = 00  ;-- 01110000 = 70
+;-- 00000000 = 00  ;-- 11110000 = F0
+;-- 00000001 = 01  ;-- 11110000 = F0
+;-- 00000011 = 03  ;-- 10110000 = B0
+;-- 00000111 = 07  ;-- 00110000 = 30
+;-- 00000010 = 02  ;-- 00110000 = 30
+;-- 01100000 = 60  ;-- 00110000 = 30
+
+
+;-- 00011000 = 18  00110000 = 30
+;-- 00000000 = 00  00110000 = 30
+;-- 01111000 = 78  00110000 = 30
+;-- 00000000 = 00  01001000 = 48
+;-- 00011000 = 18  01000100 = 44
+;-- 01100001 = 61  10000100 = 84
+;-- 00000001 = 01  00000110 = 06
+;-- 00000000 = 00  00000000 = 00
+
+
+;-- Atributos: fondo rojo (010). Tinta amarilla (110)
+;-- 00 010 110 = 0001 0110 = 16
+;-- 
+;-- Dir atributos:  5800 + LLLLLCCCCC
+;--    Linea 10: 01010 01111 -> 01 0100 1111 = 14F
+;--    Col 15:
+;--    Dir: 5800 + 14F = 594F
+
+;-- Posicion 10,15:
+;--   Linea: 10 --> 01010 (TTLLL) T=01, LLL=010
+;--   Colu 15 --->  CCCCC = 01111
+;--   Byte bajo: LLLCCCCC = 01001111 = 0100 1111 = 4F
+;--   Byte alto: 010TTSSS = 01001000 = 0100 1000 = 48
+;--   Direcciones: 484F, 494F, 4A4F, 4B4F, 4C4F, 4D4F, 4E4F, 4F4F
+
+;-- Posicion: 11,15
+;--  Linea: 11 --> 01011 (TTLLL) T=01, LLL=011
+;--  Col 15 ---> CCCCC = 01111
+;--  Byte bajo: LLLCCCCC = 01101111 = 0110 1111 = 6F
+;--  Byte alto: 010TTSSS = 01001000 = 0100 1000 = 48
+
+    org $8000
+
+    
+    ;--- Dibujar el Sprite
+    ;--- 
+    ld hl, $0000
+    ld ($484F), hl
+    ld hl, $7000
+    ld ($494F), hl
+    ld hl, $F000
+    ld ($4A4F), hl
+    ld hl, $F001
+    ld ($4B4F), hl
+    ld hl, $B003
+    ld ($4C4F), hl
+    ld hl, $3007
+    ld ($4D4F), hl
+    ld hl,$3002
+    ld ($4E4F), hl
+    ld hl,$3060
+    ld ($4F4F), hl
+
+    ;--- 
+    ld hl, $3018
+    ld ($486F), hl
+    ld hl, $3000
+    ld ($496F), hl
+    ld hl, $3078
+    ld ($4A6F), hl
+    ld hl, $4800
+    ld ($4B6F), hl
+    ld hl, $4418
+    ld ($4C6F), hl
+    ld hl, $8461
+    ld ($4D6F), hl
+    ld hl,$0601
+    ld ($4E6F), hl
+    ld hl,$0000
+    ld ($4F6F), hl
+    
+;-- 00011000 = 18  00110000 = 30
+;-- 00000000 = 00  00110000 = 30
+;-- 01111000 = 78  00110000 = 30
+;-- 00000000 = 00  01001000 = 48
+;-- 00011000 = 18  01000100 = 44
+;-- 01100001 = 61  10000100 = 84
+;-- 00000001 = 01  00000110 = 06
+;-- 00000000 = 00  00000000 = 00
+
+    ;-- Atributos
+    ld hl, $3939
+    ld ($594F),hl 
+    ld ($596F),hl
+
+    ;-- Bucle infinito
+inf:
+    jr inf
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/39-test-reto-1-13.png)
+
+
 
