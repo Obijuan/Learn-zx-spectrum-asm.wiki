@@ -28,7 +28,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
     * [Posicionamiento x de pixel en cualquier posición 0-255 del primer scanline](#posicionamiento-x-de-pixel-en-cualquier-posici%C3%B3n-0-255-del-primer-scanline)  
     * [Posicionamiento Y de pixel en la primera celda (0,0)](#posicionamiento-y-de-pixel-en-la-primera-celda-00)  
     * [Rutina de Plot(x,y)](#rutina-de-plotxy)  
-    * [Partícula de 1 pixel confinada en celda 0,0]()  
+    * [Partícula de 1 pixel confinada en celda 0,0](#part%C3%ADcula-de-1-pixel-confinada-en-celda-00)  
 
 
 # Nivel 1
