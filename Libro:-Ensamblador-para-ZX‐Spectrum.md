@@ -236,9 +236,9 @@ msg:  defm 'Holi...',$00
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/05-hello-world.png)
 
-### Subrutinas en ROM
+## Subrutinas en ROM
 
-#### LOCATE
+### LOCATE
 
 Cuando se trabaja en Basic, la esquina superior izuierda tiene las coordenadas 0,0. Usando el print AT podemos situar caracteres en las diferentes posiciones. El primer parametro es Y (Filas) y el segundo X las columnas. Las filas van de 0 a 21 y las columnas de 0 a 31. Este programa en basic sirve para imprimir una "A" en cada esquina. Se cambia el borde a otro color para visualizar los límites
 
