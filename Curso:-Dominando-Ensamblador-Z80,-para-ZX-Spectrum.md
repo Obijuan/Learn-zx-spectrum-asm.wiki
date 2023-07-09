@@ -79,3 +79,46 @@ inf:
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/28-test-reto-1-2.png)
 
 En la imagen ampliada comprobamos que efectivamente el pixel está encendido en la posición siguiente a la 0 (la del anterior reto)
+
+## Reto 1-3: Pinta un pixel rojo en (7,0)
+
+En este reto hay que resolver dos cosas... por un lado hay que pintar un pixel negro en la posición 7. Dentro de la posición de memoria 0x4000 hay 8 pixeles, uno por bit. El número 0x80 se corresponde con el pixel de la izquierda (posicion 0). El número 0x40 con el pixel de la posición 1... y así sucesivamente hasta llegar al valor 0x01 que se corresponde con el pixel de la posición 7
+
+Por tanto, hay que escribir el valor 0x01 en la direción 0x4000. Esto nos dibuja un pixel negro
+
+El siguiente paso es modificar sus atributos que se encuentra en una dirección diferente: 0x5800. Ahí tendremos que escribir el atributo que tiene el papel blanco y la tinta roja: 00111010: el número 0x3a
+
+* **20-reto-1-3-pixel-rojo.asm**
+
+```asm
+;--------------------------------------------
+;-- Reto 1-3: Pixel rojo en posicion (7,0)
+;--------------------------------------------
+
+    org $8000
+
+    ;-- Poner borde amarillo para ver bien la posicion del pixel
+    ;-- (y comprobar que está en 0,0)
+    ld a, 6
+    out ($FE), a
+
+    ;-- Escribir valor 0x01 en direccion 0x4000
+    ld a,$01
+    ld ($4000),a
+
+    ;-- Cambiar sus atributos al color rojo
+    ;-- Papel: blanco (111)
+    ;-- Tinta: roja (002)
+    ;-- Valor atributo: 00111010 = $40
+    ;-- Direccion memoria atributos: $5800
+    ld a, $3a
+    ld ($5800), a
+
+    ;-- Bucle infinito
+inf:
+    jr inf
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/29-test-reto-1-3.png)
