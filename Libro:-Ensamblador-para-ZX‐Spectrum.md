@@ -8,6 +8,7 @@
     * [Impresión de caracteres](#impresi%C3%B3n-de-caracteres)  
   * [Subrutinas en ROM](#subrutinas-en-rom)  
     * [Locate](#locate)   
+    * [CLS](#cls)  
 
 # Introducción
 
