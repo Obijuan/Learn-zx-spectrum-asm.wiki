@@ -1494,7 +1494,7 @@ Los atributos de los colores se definen así:  Verde, Rojo, Azul
 | Amarillo|   1   |   1  |  0   |  6    |
 | Blanco  |   1   |   1  |  1   |  7    |
 
-## PRINT1
+## Rutina PRINT1
 
 * **17-PRINT1.asm**
 
