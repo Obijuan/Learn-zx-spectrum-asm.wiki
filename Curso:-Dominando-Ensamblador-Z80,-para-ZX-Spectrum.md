@@ -14,6 +14,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-9: Linea roja vertical de 4 pixeles en posicion (x=7, y=0)](#reto-1-9-linea-roja-vertical-de-4-pixeles-en-posicion-x7-y0)  
   * [Reto 1-10: Bandera cyan-amarilla de 8x4](#reto-1-10-bandera-cyan-amarilla-de-8x4)  
   * [Reto 1-11: sprite 8x8 en posicion (0,0)](#reto-1-11-sprite-8x8-en-posicion-00)  
+  * [Reto 1-12: sprite 8x8: Dado, en posicion (x=10, y=15)]()
 
 # Nivel 1
 
@@ -607,3 +608,79 @@ inf:
 ```
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/37-test-reto-1-11.png) 
+
+## Reto 1-12: sprite 8x8: Dado, en posicion (x=10, y=15)
+
+En este reto se trata de hacer el mismo sprite del curso [DEZ80](https://github.com/Obijuan/DEZ80/wiki/DEZ80:-Nivel-1#actividad-4-dibujar-un-dado) del profesor Fran Gallego, pero para el Spectrum. Esta es la imagen:
+
+![](https://github.com/Obijuan/DEZ80/raw/main/Wiki/Nivel-01/Video-10-1.P11/act-4-2.png)
+
+Se puede implementar de varias formas, pero voy a usar la tinta para el cuerpo del dado y el fondo para los puntos del número 5. Tinta amarilla y papel rojo
+
+En realidad, est dado es de 8x7. Para poder usar 2 colores hay que rellenar todo el fondo, por lo que añadimos una línea más en la parte inferior
+
+* **30-reto-1-12-dado.asm**
+
+```asm
+;---------------------------------------------------------------------------
+;-- Reto 1-12: Sprite de un dado, con el numero 5 (de 8x8), en posicion 10,15
+;---------------------------------------------------------------------------
+
+;-- Sprite: Dado, 5
+;--
+;-- 11111111 = FF
+;-- 10011001 = 99
+;-- 11111111 = FF
+;-- 11100111 = E7
+;-- 11111111 = FF
+;-- 10011001 = 99
+;-- 11111111 = FF
+;-- 11111111 = FF
+;--
+;-- Atributos: fondo rojo (010). Tinta amarilla (110)
+;-- 00 010 110 = 0001 0110 = 16
+;-- 
+;-- Dir atributos:  5800 + LLLLLCCCCC
+;--    Linea 10: 01010 01111 -> 01 0100 1111 = 14F
+;--    Col 15:
+;--    Dir: 5800 + 14F = 594F
+
+;-- Posicion 10,15:
+;--   Linea: 10 --> 01010 (TTLLL) T=01, LLL=010
+;--   Colu 15 --->  CCCCC = 01111
+;--   Byte bajo: LLLCCCCC = 01001111 = 0100 1111 = 4F
+;--   Byte alto: 010TTSSS = 01001000 = 0100 1000 = 48
+;--   Direcciones: 4800, 4900, 4A00, 4B00, 4C00, 4D00, 4E00, 4F00
+
+    org $8000
+
+    
+    ;--- Dibujar el Sprite
+    ld a, $FF
+    ld ($484F), a
+    ld a, $99
+    ld ($494F), a
+    ld a, $FF
+    ld ($4A4F), a
+    ld a, $E7
+    ld ($4B4F), a
+    ld a, $FF
+    ld ($4C4F), a
+    ld a, $99
+    ld ($4D4F), a
+    ld a,$FF
+    ld ($4E4F), a
+    ld ($4F4F), a
+    
+    ;-- Atributos
+    ld a, $16
+    ld ($594F),a 
+
+    ;-- Bucle infinito
+inf:
+    jr inf
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/38-test-reto-1-12.png)
