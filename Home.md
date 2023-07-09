@@ -5213,3 +5213,7 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/44-particulas-2.gif)
 
+### DEZ80: Animaciones
+
+Voy a continuar con los ejemplos del nivel 2: https://github.com/Obijuan/DEZ80/wiki/DEZ80:-Nivel-2#reto-22-trampa
+
