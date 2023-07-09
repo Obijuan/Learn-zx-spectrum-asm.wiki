@@ -683,4 +683,7 @@ inf:
     end $8000
 ```
 
-![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/38-test-reto-1-12.png)
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/38-test-reto-1-12.png)  
+
+https://github.com/Obijuan/Learn-zx-spectrum-asm/wiki/Curso:-Dominando-Ensamblador-Z80,-para-ZX-Spectrum#reto-1-12-sprite-8x8-dado-en-posicion-x10-y15
+
