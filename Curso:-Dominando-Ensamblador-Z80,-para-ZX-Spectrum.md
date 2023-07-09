@@ -22,6 +22,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 2.3: Animar una barra de progreso (8 posiciones)](#reto-23-animar-una-barra-de-progreso-8-posiciones)  
   * [Reto 2.4: Animar un sprite de 8x8](#reto-24-animar-un-sprite-de-8x8)  
   * [Reto 2.5: Disparo laser con avance de 8 píxeles](#reto-25-disparo-laser-con-avance-de-8-p%C3%ADxeles)  
+  * [Reto 2.6: Barra de progreso de 40 bits]()
 
 
 # Nivel 1
@@ -1399,4 +1400,91 @@ wait:
 ```
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/37-reto-2-5-disparo-x8.gif)
+
+## Reto 2.6: Barra de progreso de 40 bits
+
+* **38-Reto-2-6-barra-x40.asm**
+
+```asm
+;---------------------------------------------------------------------------
+;-- Reto 2-6: Barra de progreso de 32 bits
+;---------------------------------------------------------------------------
+
+    org $8000
+
+    ;-- Sincronizarse con las interrupciones
+    halt
+
+start:
+    ;-- Puntero a la memoria de video
+    ld hl, $4000
+
+    ;-- Puntero a la memoria de atributos
+    ld de, $5800
+
+    ;-- Numero de celdas totales de la barra
+    ld b, 5
+
+next:
+    ;-- Meter atributo
+    ld a,$39
+    ld (de), a
+
+    ;-- Barra de progreso en una celda
+    ;-- Meter primer valor
+    ld a,$80
+
+loop;
+    ld (hl), a
+    call wait
+
+    ;-- Desplazar a la derecha
+    sra a
+
+    ;-- Repetir hasta completar el progreso en la celda actual
+    jr nc,loop
+
+    ;-- Pasar a la siguiente celda
+    inc hl
+
+    ;-- Pasar al siguiente atributo
+    inc de
+
+    ;-- Repetir hasta completar el tamaño de la celda
+    djnz next
+
+    ;-- Esperar un tiempo hasta re-arrancar la barra de progreso
+    ld b,20
+wait_loop:
+    call wait
+    djnz wait_loop
+
+    ;-- Borrar la barra de progreso
+    ld b,5
+    ld hl, $4000
+
+clear_next:
+    ld a,0
+    ld (hl), a
+    inc hl
+    djnz clear_next
+    
+    jp start
+
+;---------------------------------------------------------------------------------
+;-- Wait 
+;--
+;--  Se espera a que lleguen N frames. Cada frame llega a los 20ms, por lo que
+;--  se hace una espera de unos 100ms
+;---------------------------------------------------------------------------------
+wait:
+
+    halt  ;-- 20ms
+    ;halt  ;-- 20ms
+    ret 
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/38-reto-2-6-barra-x40.gif)
 
