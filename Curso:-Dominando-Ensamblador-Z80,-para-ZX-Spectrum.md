@@ -14,7 +14,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-9: Linea roja vertical de 4 pixeles en posicion (x=7, y=0)](#reto-1-9-linea-roja-vertical-de-4-pixeles-en-posicion-x7-y0)  
   * [Reto 1-10: Bandera cyan-amarilla de 8x4](#reto-1-10-bandera-cyan-amarilla-de-8x4)  
   * [Reto 1-11: sprite 8x8 en posicion (0,0)](#reto-1-11-sprite-8x8-en-posicion-00)  
-  * [Reto 1-12: sprite 8x8: Dado, en posicion (x=10, y=15)]()
+  * [Reto 1-12: sprite 8x8: Dado, en posicion (x=10, y=15)](#reto-1-12-sprite-8x8-dado-en-posicion-x10-y15)  
 
 # Nivel 1
 
