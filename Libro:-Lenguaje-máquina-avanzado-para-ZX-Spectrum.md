@@ -12,6 +12,7 @@ Experimentos y ejemplos del libro **Lenguaje Máquina avanzado para ZX Spectrum*
   * [Rutina DF-ATT](#rutina-df-att)  
   * [Rutina ATT-DF](#rutina-att-df)  
   * [Rutina LOCATE](#locate)  
+  * [Rutina CLSATT](#rutina-clsatt)  
 
 # 1. Direccionamiento de pantalla
 
