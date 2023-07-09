@@ -2,3 +2,741 @@ Experimentos y ejemplos del libro **Lenguaje Máquina avanzado para ZX Spectrum*
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/images/portada3.jpg)  
 
+# Contenido
+
+# 1. Direccionamiento de pantalla
+
+La pantalla del espectrum está formada por celdas de 8x8. En total hay 24 verticales y 32 horizontales (24x32 celdas)
+Por el término línea nos referimos a la coordenada y de la celda (0-23). Y por el término `Scanline` a las 24x8 sublíneas que componen las celdas. Cada celda tiene 8 Scanlines
+
+Una de las claves para pintar en cualquier posición es calcular la dirección de la memoria de vídeo a partir de las coordenadas en pantalla. Para ello necesitamos saber cómo avanzar desde una scanline a la siguiente, y a la inversa. Esta operación NO ES TRIVIAL en el Spectrum, ya que la relación NO ES LINEAL
+
+* Dirección memoria vídeo: 0x4000 - 0x5FFF. En total 6KB (de pixeles, más 2Kb para los atributos)
+
+La pantalla está dividida en 3 `tercios`. Cada tercio tiene 8 líneas (64 scanlines), y ocupa 2KB (0x800)
+
+| Tercio | Direccion | Dir binaria |
+|--------|-----------|-------------|
+|  0     | 0x4000    | 0100 0000 0000 0000 |
+|  1     | 0x4800    | 0100 1000 0000 0000 |
+|  2     | 0x5000    | 0101 0000 0000 0000 |
+
+Analizando las direcciones en binario vemos que todos los tercios comienzan por `010` (bits 15,14 y 13). Los bits 12 y 11 son los que indican el Tercio en el que estamos
+
+| Bit 15,14,13 | Bit 12,11 |
+|-----------|-----------|
+| 101       | TT        |
+| Valor fijo| Tercio    |
+
+Para ir fijando ideas voy a hacer programas de pruebas. En este programa se ha creado la rutina `dir_tercio` que devuelve la dirección de memoria correspondiente al comienzo de cada tercio. El programa dibuja las scanlines iniciales de los tercios 0, 1 y 2
+
+* **03-tercios.asm**
+
+```asm
+;----------------------------------------------------------------------------
+;-- Dibujar la primera scanline de cada tercio
+;----------------------------------------------------------------------------
+
+;--- Puerto para establecer el color del Borde
+BORDER: EQU $FE
+
+
+    org $8000
+
+    ;--- Poner borde amarillo
+    ld a, 6
+    out (BORDER), a
+
+    ;-- Dibujar la scanline inicial del primer tercio
+    ld a,0  ;-- Tercio: 0
+    call dir_tercio
+    call lineah
+
+    ;-- Dibujar scanline incial del segundo tercio
+    ld a,1
+    call dir_tercio
+    call lineah
+
+    ;-- Dibujar scanline inicial del tercer tercio
+    ld a,2
+    call dir_tercio
+    call lineah
+
+    ret
+
+;------------------------------------------------------------
+;-- DIR_TERCIO: Obtener la direccion de memoria de un tercio
+;--
+;-- ENTRADA:
+;--   * A: Numero de tercio (0-2)
+;-- DEVUELVE:
+;--   * HL: Direccion de memoria
+;------------------------------------------------------------
+dir_tercio:
+    ;-- Desplazar A 3 bits a la izquierda, para colocar el tercio
+    add a,a  ; A = 2*A (Desplazamiento de 1 bit a la izquierda)
+    add a,a
+    add a,a
+
+    ;-- Añadir a A los 3 bits de mayor peso correspondientes
+    ;-- a la direccion de la memoria de video (010)
+    ld b,a
+    ld a, $40
+    or b   
+
+    ;-- Meter en HL la direccion de video
+    ld h,a
+    ld l,0
+
+    ret
+
+;------------------------------------------------------------
+;-- LINEAH: Pintar una linea horizontal
+;--
+;-- ENTRADAS:
+;--   * HL: Puntero a la memoria de video
+;-- MODIFICA:
+;--   * Registros AF, B
+;------------------------------------------------------------
+lineah:
+    ;-- Guardar direccion inicial
+    push hl
+
+    ;-- Guardar bc
+    push bc
+
+    ;-- Numero de bytes para completar una linea horizontal 
+    ld b, $20
+
+lineah_loop:
+    ld a, $ff
+    ld (hl), a
+
+    ;-- Pausa para ver la linea dibujarse
+    halt
+
+    ;-- Apuntar a la siguiente posicion
+    inc hl
+
+    ;-- Decrementar contador de bytes
+    dec b
+
+    ld a, b
+    or a
+
+    jr nz, lineah_loop
+
+    ;-- Recuperar bc
+    pop bc
+
+    ;-- Recuperar direccion inicial
+    pop hl
+
+    ;-- Retornar
+    ret
+
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/13-test-tercios.png)
+
+Se aprecian perfectamente los 3 tercios. Con esta rutina ya se puede obtener la dirección base de cada tercio, y trabajar de manera independiente con ellos. 
+
+Ahora lo siguiente es obtener la dirección base (o el offset) correspondiente al número de línea del tercio actual. Vamos a suponer que estamos en el tercio inicial (0). Como hay 32 celdas (0x20), si sumamos 0x20 pasamos a la siguiente línea. Pero OJO! La linea siguiente está 8 scanlines por debajo de la actual
+
+Necesitamos una rutina para obtener el offset a partir del número de linea. El siguiente programa dibuja lineas horizontales en el comienzo de las líneas indicadas del primer tercio
+
+El numero de linea está codificado en la palabra de memoria en los bits 7,6 y 5:
+
+| Bit 7,6,5 | Bit 4,3,2,1,0 |
+|-----------|-----------|
+| LLL       | CCCCC     |
+| Numero linea| Columna |
+
+Es decir, que dentro del tercio actual, el byte bajo de HL contiene el numero de linea, desplazado 5 bits a la izquierda. Por tanto el cálculo que hay que hacer es desplazar L 5 bits a la izquierda
+
+* **04-tercio-linea.asm**
+
+```asm
+;-------------------------------------------------------------
+;-- Dibujar las lineas indicadas dentro del tercio actual
+;-------------------------------------------------------------
+
+;--- Puerto para establecer el color del Borde
+BORDER: EQU $FE
+
+
+    org $8000
+
+    ;--- Poner borde amarillo
+    ld a, 6
+    out (BORDER), a
+
+    ;-- Dibujar lineas de separacion entre los tercios, para
+    ;-- comprobar que las lineas siguientes estan ok
+    call split_tercios
+
+    ;-- HL: Obtener la direccion del tercio en cuestion
+    ld a,0  ;-- Tercio: 0
+    call dir_tercio
+
+    ;-- Pintar en diferentes lineas    
+
+    ;-- Indicar linea a pintar (0-7)
+    ld a,1
+    call offset_linea
+    call lineah
+
+    ld a,7
+    call offset_linea
+    call lineah
+
+    ld a,2
+    call offset_linea
+    call lineah
+    ret
+
+;---------------------------------------------------------
+;-- Dibujar las 3 lineas de separacion de los tercios 
+;---------------------------------------------------------
+split_tercios:
+
+    ;--- Linea de tercio 0
+    ld a,0
+    call dir_tercio
+    call lineah
+
+    ;-- Linea de tercio 1
+    ld a,1
+    call dir_tercio
+    call lineah
+
+    ;-- Linea de tercio 2
+    ld a,2
+    call dir_tercio
+    call lineah
+
+    ret
+
+;------------------------------------------------------------
+;-- OFFSET_LINEA: Obtener la nueva direccion correspondiente 
+;-- a la linea indicada en el tercio actual
+;--
+;-- ENTRADAS:
+;--   HL: Direccion base del tercio actual
+;--   A: Linea a dibujar (0-7)
+;--
+;-- SALIDA:
+;--   HL: Nueva direccion de la memoria de video
+;------------------------------------------------------------
+offset_linea:
+
+    ;-- Hay que desplazarlo 5 bits a la izquierda
+    add a,a
+    add a,a
+    add a,a
+    add a,a
+    add a,a
+
+    ;-- Esto es el nuevo byte bajo de HL
+    ld l,a
+
+    ret
+
+;------------------------------------------------------------
+;-- DIR_TERCIO: Obtener la direccion de memoria de un tercio
+;--
+;-- ENTRADA:
+;--   * A: Numero de tercio (0-2)
+;-- DEVUELVE:
+;--   * HL: Direccion de memoria
+;------------------------------------------------------------
+dir_tercio:
+    ;-- Desplazar A 3 bits a la izquierda, para colocar el tercio
+    add a,a  ; A = 2*A (Desplazamiento de 1 bit a la izquierda)
+    add a,a
+    add a,a
+
+    ;-- Añadir a A los 3 bits de mayor peso correspondientes
+    ;-- a la direccion de la memoria de video (010)
+    ld b,a
+    ld a, $40
+    or b   
+
+    ;-- Meter en HL la direccion de video
+    ld h,a
+    ld l,0
+
+    ret
+
+;------------------------------------------------------------
+;-- LINEAH: Pintar una linea horizontal
+;--
+;-- ENTRADAS:
+;--   * HL: Puntero a la memoria de video
+;-- MODIFICA:
+;--   * Registros AF, B
+;------------------------------------------------------------
+lineah:
+    ;-- Guardar direccion inicial
+    push hl
+
+    ;-- Guardar bc
+    push bc
+
+    ;-- Numero de bytes para completar una linea horizontal 
+    ld b, $20
+
+lineah_loop:
+    ld a, $ff
+    ld (hl), a
+
+    ;-- Pausa para ver la linea dibujarse
+    halt
+
+    ;-- Apuntar a la siguiente posicion
+    inc hl
+
+    ;-- Decrementar contador de bytes
+    dec b
+
+    ld a, b
+    or a
+
+    jr nz, lineah_loop
+
+    ;-- Recuperar bc
+    pop bc
+
+    ;-- Recuperar direccion inicial
+    pop hl
+
+    ;-- Retornar
+    ret
+
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/14-test-tercios-lineas.png)
+
+Para poder acceder a las scanlines independientemente nos queda el último paso. En total hay 8 scanlines (3 bits) dentro de cada fila, pero por la disposicion extraña que tienen, estos 3 bits de scanlines están codificados en los bits 8,9 y 10. Por ello, el formato completo de la dirección es el siguiente:
+
+| Bit 15,14,13 | Bit 12,11 | Bit 10,9,8 | Bit 7,6,5 | Bit 4,3,2,1,0 |
+|--------------|-----------|------------|-----------|---------------|
+| 101          | TT        | SSS        | LLL       | CCCCC         |
+| Valor fijo   | Tercio    | Scanline   | Linea     | Columna       |
+
+Hay que hacer una rutina que establezca en HL el valor del scanline actual, dejando lo demás intacto
+La operación no es muy coplicada. Basta con poner a 0 los 3 bits de menor peso de H, y hacer un or con el numero de scanline
+
+En este ejemplo dibujamos 3 scanlines consecutivas correspondientes a la linea 1 del tercio 0
+
+* ***05-tercio-linea-scanline.asm***
+
+```asm
+;-------------------------------------------------------------
+;-- Dibujar las lineas indicadas dentro del tercio actual
+;-------------------------------------------------------------
+
+;--- Puerto para establecer el color del Borde
+BORDER: EQU $FE
+
+
+    org $8000
+
+    ;--- Poner borde amarillo
+    ld a, 6
+    out (BORDER), a
+
+    ;-- Dibujar lineas de separacion entre los tercios, para
+    ;-- comprobar que las lineas siguientes estan ok
+    call split_tercios
+
+    ;-- HL: Obtener la direccion del tercio en cuestion
+    ld a,0  ;-- Tercio: 0
+    call dir_tercio
+
+    ;-- Pintar en diferentes lineas    
+
+    ;-- Indicar linea a pintar (0-7)
+    ld a,1
+    call offset_linea
+    call lineah   ;-- Se pinta el primer scanline (0)
+
+    ;-- Pintar varios scanlines consecutivos
+
+    ;-- Establecer la scanline a pintar
+    ld a,1  ;-- Scanline 1
+    call offset_scanline
+    call lineah
+
+    ld a,2 ;-- Scanline 2
+    call offset_scanline
+    call lineah
+
+    ret
+
+;---------------------------------------------------------
+;-- Dibujar las 3 lineas de separacion de los tercios 
+;---------------------------------------------------------
+split_tercios:
+
+    ;--- Linea de tercio 0
+    ld a,0
+    call dir_tercio
+    call lineah
+
+    ;-- Linea de tercio 1
+    ld a,1
+    call dir_tercio
+    call lineah
+
+    ;-- Linea de tercio 2
+    ld a,2
+    call dir_tercio
+    call lineah
+
+    ret
+
+;-------------------------------------------------------------
+;-- OFFSET_SCANLINE: Obtener la nueva direccion correspondiente
+;-   al scanline indicado de la linea actual en el tercio actual
+;--
+;-- ENTRADAS:
+;--   HL: Direccion base del tercio actual
+;--   A: Scanline a dibujar
+;--
+;-- SALIDAS:
+;--   HL: Nueva direccion de la memoria de video
+;----------------------------------------------------------------
+offset_scanline:
+
+    ;-- El scanline lo metemos en b para no perderlo
+    ld b,a
+
+    ;-- Borrar los 3 bits de menor peso de H (SSS)
+    ;-- El resultado en A
+    ld a,$f8
+    and h
+
+    ;-- Añadir el scanline a A
+    or b
+
+    ;-- Llevarlo a H
+    ld h,a
+
+    ret
+
+;------------------------------------------------------------
+;-- OFFSET_LINEA: Obtener la nueva direccion correspondiente 
+;-- a la linea indicada en el tercio actual
+;--
+;-- ENTRADAS:
+;--   HL: Direccion base del tercio actual
+;--   A: Linea a dibujar (0-7)
+;--
+;-- SALIDA:
+;--   HL: Nueva direccion de la memoria de video
+;------------------------------------------------------------
+offset_linea:
+
+    ;-- Hay que desplazarlo 5 bits a la izquierda
+    add a,a
+    add a,a
+    add a,a
+    add a,a
+    add a,a
+
+    ;-- Esto es el nuevo byte bajo de HL
+    ld l,a
+
+    ret
+
+;------------------------------------------------------------
+;-- DIR_TERCIO: Obtener la direccion de memoria de un tercio
+;--
+;-- ENTRADA:
+;--   * A: Numero de tercio (0-2)
+;-- DEVUELVE:
+;--   * HL: Direccion de memoria
+;------------------------------------------------------------
+dir_tercio:
+    ;-- Desplazar A 3 bits a la izquierda, para colocar el tercio
+    add a,a  ; A = 2*A (Desplazamiento de 1 bit a la izquierda)
+    add a,a
+    add a,a
+
+    ;-- Añadir a A los 3 bits de mayor peso correspondientes
+    ;-- a la direccion de la memoria de video (010)
+    ld b,a
+    ld a, $40
+    or b   
+
+    ;-- Meter en HL la direccion de video
+    ld h,a
+    ld l,0
+
+    ret
+
+;------------------------------------------------------------
+;-- LINEAH: Pintar una linea horizontal
+;--
+;-- ENTRADAS:
+;--   * HL: Puntero a la memoria de video
+;-- MODIFICA:
+;--   * Registros AF, B
+;------------------------------------------------------------
+lineah:
+    ;-- Guardar direccion inicial
+    push hl
+
+    ;-- Guardar bc
+    push bc
+
+    ;-- Numero de bytes para completar una linea horizontal 
+    ld b, $20
+
+lineah_loop:
+    ld a, $ff
+    ld (hl), a
+
+    ;-- Pausa para ver la linea dibujarse
+    halt
+
+    ;-- Apuntar a la siguiente posicion
+    inc hl
+
+    ;-- Decrementar contador de bytes
+    dec b
+
+    ld a, b
+    or a
+
+    jr nz, lineah_loop
+
+    ;-- Recuperar bc
+    pop bc
+
+    ;-- Recuperar direccion inicial
+    pop hl
+
+    ;-- Retornar
+    ret
+
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/15-test-tercios-lineas-scanlines.png)
+
+Para dejar esta parte ya coprendida, voy a reorganizar las rutinas para trabajar de manera aislada con cada uno de los campos. Estas rutinas no están optimizadas. Se parte de una dirección en HL válida (ya inicializada) y se pueden establecer de manera independiente los diferentes campos:
+
+* C: Posicion horizontal de la Celda (columna): 0 - 31
+* L: Linea de la Celda: 0 - 23
+* S: Scanline dentro de la liena actual (0-7
+* T: Tercio (0-2)
+
+Mediante llamadas a diferentes rutinas se establecen de forma independiente estos campos
+
+* **set_tercio(A)**: Establer el tercio actual
+* **set_fila(A)**: Establcer la fila dentor del tercio actual
+* **set_scanline(A)**: Establecer la scanline dentro de la fila y tercio actual
+* **set_col(A)**: Establecer la columna
+
+Este es el programa de ejemplo:
+* ***06-video-set-subr.asm***
+
+```asm
+;----------------------------------------------------------------------------
+;-- Subrutinas para acceso a las diferentes zonas de la memoria de video
+;-- Se parte siempre de una dirección ya inicializada en HL 
+;-- (por ejemplo HL = 0x4000)
+;----------------------------------------------------------------------------
+
+;--- Puerto para establecer el color del Borde
+BORDER: EQU $FE
+
+
+    org $8000
+
+    ;-- Poner el borde amarillo
+    ld a, 6
+    out (BORDER), a
+
+    ;-- HL Apunta a la memoria de video
+    ld hl, $4000
+
+    ;-- Establecer tercio 2
+    ld a, 2
+    call set_tercio
+
+    ;-- Pintar
+    ld a,$FF
+    ld (hl), a
+
+    ;-- Establecer linea 1
+    ld a,1
+    call set_linea
+
+    ;-- Pintar
+    ld a,$FF
+    ld (hl), a
+
+    ;- Establecer el scanline 1
+    ld a,1
+    call set_scanline
+
+    ;-- Pintar
+    ld a,$FF
+    ld (hl), a
+
+    ;-- Establecer la columna 1
+    ld a,1
+    call set_col
+
+    ;-- Pintar
+    ld a,$FF
+    ld (hl), a
+
+
+    ret
+
+
+
+;------------------------------------------------------------
+;-- set_tercio: Establecer el tercio a usar
+;--
+;-- ENTRADA:
+;--   * A: Numero de tercio (0-2)
+;--   * HL: Direccion de video (cualquiera valida)
+;-- DEVUELVE:
+;--   * HL: Direccion de memoria
+;--
+;-- Esta funcion SOLO cambia el campo del tercio, dejando el resto
+;-- de los componentes de HL como estaban (scanline, linea, col...)
+;-- PPPT TSSS LLLC CCCC
+;--
+;------------------------------------------------------------
+set_tercio:
+    ;-- Desplazar A 3 bits a la izquierda, para colocar el tercio
+    add a,a  ; A = 2*A (Desplazamiento de 1 bit a la izquierda)
+    add a,a
+    add a,a
+
+    ;-- B: Numero de tercio ya colocado en su posicion
+    ld b, a
+
+    ;-- Dejar en A lo que hay en H pero con los bits T a 0
+    ld a,$E7  ;-- Mascara para poner a 0 los bits T de HL
+    and h     ;-- A= PPP0 0SSS
+
+    ;-- Añadir a A el numero de tercio
+    or b
+
+    ;-- Actualizar la direccion de video
+    ;-- L se queda como esta
+    ;-- H tiene los nuevos bits de T
+    ld h,a
+
+    ret
+
+;------------------------------------------------------------
+;-- set_linea: Establecer a linea a usar
+;--
+;-- ENTRADA:
+;--   * A: Numero de linea (0-7)
+;--   * HL: Direccion de video (cualquiera valida)
+;-- DEVUELVE:
+;--   * HL: Direccion de memoria
+;--
+;-- Esta funcion SOLO cambia el campo de la liena, dejando el resto
+;-- de los componentes de HL como estaban (tercio,scanline, col...)
+;-- PPPT TSSS LLLC CCCC
+;--
+;------------------------------------------------------------
+set_linea:
+
+    ;-- Hay que desplazarlo 5 bits a la izquierda
+    add a,a
+    add a,a
+    add a,a
+    add a,a
+    add a,a
+
+    ;-- Esto es el nuevo byte bajo de HL
+    ld l,a
+
+    ret
+
+
+;------------------------------------------------------------
+;-- set_scanline: Establecer el scanline a usar
+;--
+;-- ENTRADA:
+;--   * A: Numero de scanline (0-7)
+;--   * HL: Direccion de video (cualquiera valida)
+;-- DEVUELVE:
+;--   * HL: Direccion de memoria
+;--
+;-- Esta funcion SOLO cambia el campo del scanline, dejando el resto
+;-- de los componentes de HL como estaban (tercio,linea, col...)
+;-- PPPT TSSS LLLC CCCC
+;--
+;------------------------------------------------------------
+set_scanline:
+
+    ;-- El scanline lo metemos en b para no perderlo
+    ld b,a
+
+    ;-- Borrar los 3 bits de menor peso de H (SSS)
+    ;-- El resultado en A
+    ld a,$f8
+    and h
+
+    ;-- Añadir el scanline a A
+    or b
+
+    ;-- Llevarlo a H
+    ld h,a
+
+    ret
+
+;------------------------------------------------------------
+;-- set_col: Establecer la columna a usar
+;--
+;-- ENTRADA:
+;--   * A: Numero de columna (0-31)
+;--   * HL: Direccion de video (cualquiera valida)
+;-- DEVUELVE:
+;--   * HL: Direccion de memoria
+;--
+;-- Esta funcion SOLO cambia el campo de la columna, dejando el resto
+;-- de los componentes de HL como estaban (tercio,linea, scanline...)
+;-- PPPT TSSS LLLC CCCC
+;--
+;------------------------------------------------------------
+set_col:
+
+    ;-- Guardar la columna en b
+    ld b,a
+
+    ;-- Poner en A lo que hay en L con los bits C a 0
+    ld a, $E0  ;-- Mascara
+    and l
+
+    ;-- Añadir el campo de la columna (que esta en b)
+    or b
+
+    ;-- Llevar el resultado a l
+    ld l, a
+
+    ret
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/16-test-video-subr.png)
+
+Este programa ha pintado 4 elementos, cada uno en una zona
