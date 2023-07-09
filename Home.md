@@ -4853,3 +4853,11 @@ wait:
 ```
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/43-particula-celda.gif)
+
+## 2023-07-09
+
+#### Dos particulas confinadas
+
+
+
+
