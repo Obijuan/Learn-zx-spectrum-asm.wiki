@@ -610,3 +610,161 @@ msg: defm "Hola ensamblador zx Spectrum", $00
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/11-hello-world.png)
 
+
+## Experimentos
+
+Antes de seguir con los siguientes capítulos del libo voy a hacer algunos experimentos por mi cuenta... El primero va a ser rellenar la memoria de vídeo... para ver las diferentes secciones
+
+* **01-fill.asm**
+```asm
+;-----------------------------------------------------------------------------
+;-- Rellenar toda la memoria de video con unos para encender todos
+;-- los pixeles
+;-----------------------------------------------------------------------------
+
+;-- Puerto para el borde
+BORDER: EQU $FE
+
+    org $8000
+
+    ;--- Poner el borde amarillo
+    ld a, 6
+    out (BORDER), a
+
+    ld hl, $4000   ;-- Apuntar a la memoria de video
+
+bucle:
+    ;-- Activar los 8 pixeles
+    ld a, $ff
+    ld (hl), a
+
+    ;-- Condicion de terminacion
+    ld a, h
+    cp $57
+    jr nz, next
+
+    ;-- Comprobar si l=0xFF
+    ld a, l
+    cp $FF
+    jr z, fin 
+
+next:
+    ;-- Incrementar la direccion
+    inc hl
+
+    ;-- Hacer una pausa para ver cómo se rellena
+    ;-- la pantalla
+    call wait
+
+    ;-- Repetir
+    jr bucle
+
+fin:
+    jr fin
+
+;-------------------------------
+;-- Realizar un pausa
+;--------------------------------
+wait:
+    ld a,$ff
+loop:
+    dec a
+    nop
+    jr nz, loop
+    ret
+
+
+    end $8000
+```
+Se ha añadido una rutina de pausa para ver el relleno
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/11-test.gif)
+
+* **02-two-lines.asm**
+
+En este ejemplo se dibujan dos lineas horizontales,uno justo debajo de la otra. Para ello hay que sumar 0x100 a la dirección de HL
+
+```asm
+;----------------------------------------------------------------------------
+;-- Programa para dibujar dos líneas horizontales, una debajo de la otra
+;----------------------------------------------------------------------------
+
+;-- Puerto para el borde
+BORDER: EQU $FE
+
+    org $8000
+
+    ;--- Cambiar color del fondo
+    ld a, 6
+    out (BORDER), a
+
+    ;-- Puntero a la memoria de video
+    ld hl, $4000
+
+    ;-- Numero de lineas horizontales a dibujar
+    ;-- Entre 1 y 8
+    ld b,2
+    
+loop:
+    call lineah
+
+    ;-- Incrementar en 0x100 (256 bytes)
+    ;-- Ahí empieza la linea justo debajo
+    inc h
+
+    ;-- Una linea menos
+    dec b
+    jr nz, loop 
+
+    ret
+
+
+;------------------------------------------------------------
+;-- LINEAH: Pintar una linea horizontal
+;--
+;-- ENTRADAS:
+;--   * HL: Puntero a la memoria de video
+;-- MODIFICA:
+;--   * Registros AF, B
+;------------------------------------------------------------
+lineah:
+    ;-- Guardar direccion inicial
+    push hl
+
+    ;-- Guardar bc
+    push bc
+
+    ;-- Numero de bytes para completar una linea horizontal 
+    ld b, $20
+
+lineah_loop:
+    ld a, $ff
+    ld (hl), a
+
+    ;-- Pausa para ver la linea dibujarse
+    halt
+
+    ;-- Apuntar a la siguiente posicion
+    inc hl
+
+    ;-- Decrementar contador de bytes
+    dec b
+
+    ld a, b
+    or a
+
+    jr nz, lineah_loop
+
+    ;-- Recuperar bc
+    pop bc
+
+    ;-- Recuperar direccion inicial
+    pop hl
+
+    ;-- Retornar
+    ret
+
+    end $8000
+```
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/12-test.png)
