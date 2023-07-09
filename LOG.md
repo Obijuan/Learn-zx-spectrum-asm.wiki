@@ -3,45 +3,6 @@ Experimentos y log de aprendizaje del ensamblador del Z80 para el ZX-Spectrum
 
 ## 2023-07-03
 
-Antes de seguir con el libro de Juan Antonio, voy a hacer más experimentos sencillos de pintado de sprites, al estilo del nivel 1 del curso de Fran Gallego. Lo dejé documentado en este enlace: https://github.com/Obijuan/DEZ80/wiki/DEZ80:-Nivel-1
-
-### Reto 1: Pinta un pixel en pantalla
-
-Los pixeles se pintan de 8 en 8 accediendo a la memoria de vídeo, que comienza en posición 0x4000. Si escribimos en esa dirección, los bits a 1 se visualizan y los bits a 0 no. Por eso, para mostrar el primer pixel, el de la posición 0,0 hay que escribir el valor 0x80 en 0x4000
-
-El color del pixel es NEGRO porque son los atributos por defecto
-
-* **18-reto1-pixel-negro.asm**
-
-```asm
-;--------------------------------------------
-;-- Reto 1: Pixel negro en posicion (0,0)
-;--------------------------------------------
-
-    org $8000
-
-    ;-- Poner borde amarillo para ver bien la posicion del pixel
-    ;-- (y comprobar que está en 0,0)
-    ld a, 6
-    out ($FE), a
-
-    ;-- Escribir valor 0x80 en direccion 0x4000
-    ld a,$80
-    ld ($4000),a
-
-    ;-- Bucle infinito
-inf:
-    jr inf
-
-    end $8000
-```
-
-![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/26-test-reto-1.png)
-
-Si aumentamos el area vemos que efectivamente está en la posición 0,0
-
-![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/27-test-reto-1.png)
-
 ### Reto 1-2: Pinta un pixel negro en (1,0)
 
 Si queremos pintar un pixel en la posición siguiente, la dirección de memoria es la misma: En la dirección 0x4000 se guarda un paquete con los 8 primeros píxeles. Para mostrar el pixel del a posicion x=1, hay que guardar el valor 0x40. En binario es: `01000000`. Es decir, sólo es segundo pixel, comenzando por la izquierda, estará encendido. El resto apagados
