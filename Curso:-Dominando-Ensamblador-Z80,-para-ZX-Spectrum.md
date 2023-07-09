@@ -3,6 +3,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
 # Contenido
 
 * [Nivel-1](#nivel-1)  
+  * [Reto 1: Pinta un pixel en pantalla](#reto-1-pinta-un-pixel-en-pantalla)  
 
 # Nivel 1
 
