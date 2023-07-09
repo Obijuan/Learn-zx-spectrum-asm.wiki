@@ -10,7 +10,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-5: Linea horizontal de 16 pixeles](#reto-1-5-linea-horizontal-de-16-pixeles)  
   * [Reto 1-6: Lineas rojas en izquierda, centro y derecha](#reto-1-6-lineas-rojas-en-izquierda-centro-y-derecha)  
   * [Reto 1-7: Lineas rojas debajo de B, H y o](#reto-1-7-lineas-rojas-debajo-de-b-h-y-o)  
-  * [Reto 1-8: Lineas rojas encima de B, H y o (linea 1)]()  
+  * [Reto 1-8: Lineas rojas encima de B, H y o (linea 1)](#reto-1-8-lineas-rojas-encima-de-b-h-y-o-linea-1)  
 
 # Nivel 1
 
