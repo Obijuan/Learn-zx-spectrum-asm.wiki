@@ -1,5 +1,7 @@
 El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está realizado sobre un Amstrad CPC. Voy a re-hacer los retos planteados pero aplicados al ZX-Spectrum
 
+![](https://github.com/Obijuan/DEZ80/raw/main/Wiki/Nivel-03/Video-3.P11/sprites-videojuego.png)  
+
 # Contenido
 
 * [Nivel-1](#nivel-1)  
