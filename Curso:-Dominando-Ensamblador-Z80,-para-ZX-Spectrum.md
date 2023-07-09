@@ -1041,7 +1041,7 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/34-reto-2-3-barra-progreso.gif)
 
-#### Reto 2.4: Animar un sprite de 8x8
+## Reto 2.4: Animar un sprite de 8x8
 
 El reto es animar un sprite de 8x8, con al menos 4 fotogramas. Vamos a utilizar el mismo ejemplo que para el curso DEZ80: una máquina que tiene un elemento que sube y baja. En total necesitamos **3 dibujos diferenes**: La máquina en reposo, la máquina con el elemento a medio camino y la máquina con el elmeento totalmente bajado
 
