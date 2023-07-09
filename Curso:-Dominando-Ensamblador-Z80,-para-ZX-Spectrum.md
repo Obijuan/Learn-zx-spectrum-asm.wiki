@@ -12,7 +12,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
   * [Reto 1-7: Lineas rojas debajo de B, H y o](#reto-1-7-lineas-rojas-debajo-de-b-h-y-o)  
   * [Reto 1-8: Lineas rojas encima de B, H y o (linea 1)](#reto-1-8-lineas-rojas-encima-de-b-h-y-o-linea-1)  
   * [Reto 1-9: Linea roja vertical de 4 pixeles en posicion (x=7, y=0)](#reto-1-9-linea-roja-vertical-de-4-pixeles-en-posicion-x7-y0)  
-  * [Reto 1-10: Bandera cyan-amarilla de 8x4]()  
+  * [Reto 1-10: Bandera cyan-amarilla de 8x4](#reto-1-10-bandera-cyan-amarilla-de-8x4)  
 
 # Nivel 1
 
