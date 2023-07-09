@@ -807,5 +807,10 @@ inf:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/39-test-reto-1-13.png)
 
+# Nivel 2
+
+Ahora que ya tengo claro cómo calcular las direcciones de memoria (a pelo) asociadas a la posición de una celda, voy a empezar a hacer animaciones pixel a pixel...
+
+* [Enlace al nivel 2 del DEZ80](https://github.com/Obijuan/DEZ80/wiki/DEZ80:-Nivel-2#v%C3%ADdeo-2p01-introducci%C3%B3n-al-nivel-2)
 
 
