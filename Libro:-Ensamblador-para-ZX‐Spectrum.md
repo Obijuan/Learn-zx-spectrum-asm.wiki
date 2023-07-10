@@ -918,3 +918,5 @@ Este es el resultado:
 
 ## Paso 2: Teclas de control
 
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/raw/main/wiki/images/spectrum%2B48k-Spanish.jpg)  
+
