@@ -915,3 +915,5 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Libro-asm-Rubio/02-Pong/02-pong-vertical2.png)  
 
+## Paso 2: Teclas de control
+
