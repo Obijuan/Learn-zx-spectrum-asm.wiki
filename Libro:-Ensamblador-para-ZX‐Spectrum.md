@@ -22,7 +22,7 @@ Experimentos y log de aprendizaje del libro "Ensamblador para ZX Spectrum ¿Hace
   * [Pase 3: Palas y línea central](#paso-3-palas-y-l%C3%ADnea-central)  
     * [Rutina CLS](#rutina-cls)  
     * [Rutina PrintLine](#rutina-printline)  
-    * [Rutina Printpaddle](#rutina-printpaddle)  
+    * [Rutina PrintPaddle](#rutina-printpaddle)  
 
 # Introducción
 
