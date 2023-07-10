@@ -18,6 +18,7 @@ Experimentos y log de aprendizaje del libro "Ensamblador para ZX Spectrum ¿Hace
     * [Rutina NextScan](#rutina-nextscan)  
     * [Rutina PreviousScan](#rutina-previousscan)  
   * [Paso 2: Teclas de control](#paso-2-teclas-de-control)  
+    * [Rutina ScanKeys](#rutina-scankeys)  
 
 # Introducción
 
