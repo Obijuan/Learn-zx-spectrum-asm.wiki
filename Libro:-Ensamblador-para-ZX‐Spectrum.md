@@ -1088,6 +1088,26 @@ Cls:
 
 En el programa principal se pone el borde rojo y se llama a CLS para poner el fondo negro
 
+```asm
+;--- Puerto del borde
+ BORDE EQU $FE
+
+    org $8000
+
+    ;-- Borde rojo
+    ld a, $02
+    out (BORDE), a 
+
+    ;-- Borrar pantalla: Tinta blanca, Fondo negro
+    call Cls
+
+    ;-- Terminar
+    ret
+
+    include "Video.asm"    
+    end $8000
+```
+
 ### Rutina PrintLine
 
 
