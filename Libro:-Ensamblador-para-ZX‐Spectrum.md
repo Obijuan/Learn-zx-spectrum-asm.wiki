@@ -1062,6 +1062,32 @@ Los atributos de la pantalla empiezan en la dirección `$5800`. Hay 32 columnas 
 
 ### Rutina CLS
 
+Primero se ponen todos los bytes de la memoria de vídeo a 0 (para borrar todos los píxeles) y luego se establecen los atributos a fondo negro y tinta blanca
+
+```asm
+;----------------------------------------------------------------------------
+;-- Cls: Borrar la pantalla con tinta blanca y fondo negro
+;----------------------------------------------------------------------------
+Cls:
+    ;-- Rellenar toda la memoria de video con ceros para limpiar... 
+    ld hl, $4000  ;-- HL: Puntero a la memoria de Video
+    ld (hl), $00  ;-- Borrar posicion actual
+    ld de, $4001  ;-- Siguiente posicion
+    ld bc, $17ff  ;-- Tamaño de la memoria de video
+    ldir
+
+    ;-- Establecer los atributos de la memoria de video
+    ld hl, $5800
+    ld (hl), $07  ;-- Fondo negro, tinta blanca
+    ld de, $5801
+    ld bc, $2ff    ;-- Tamaño de la memoria de atributo
+    ldir
+
+    ret
+```
+
+En el programa principal se pone el borde rojo y se llama a CLS para poner el fondo negro
+
 ### Rutina PrintLine
 
 
