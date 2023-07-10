@@ -922,6 +922,8 @@ Este es el resultado:
 
 Hay 8 semifilas. Para el escaneo primero se envía el número de semifila (1-8) pero en lógica negativa: la semifila activa se pone a 0. El resultado se lee por el puerto del teclado ($FE). Si la tecla está pulsada se lee un bit a 0, ó un 1 si NO está pulsada
 
+### Rutina ScanKeys
+
 El código de `Controls.asm` es:
 
 ```asm
