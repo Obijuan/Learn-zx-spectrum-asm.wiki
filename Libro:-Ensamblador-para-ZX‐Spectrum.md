@@ -830,4 +830,6 @@ Desde el fichero `Main.asm` hacemos un bucle para dibujar una línea vertical de
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Libro-asm-Rubio/02-Pong/01-pong-vertical1.png)  
 
+### Rutina PreviousScan
+
 
