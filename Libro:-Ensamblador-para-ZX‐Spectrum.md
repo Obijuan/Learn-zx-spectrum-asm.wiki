@@ -1163,3 +1163,52 @@ Este es el resultado:
 
 ### Rutina PrintPaddle
 
+Las raquetas son de 24 scanlines de alto y un byte de ancho. El sprite de la raqueta tiene 4 bits de ancho. Utilizamos dos variables para almacenar las posiciones de las raquetas de los jugadores. Este es el fichero `Sprite.asm`
+
+```asm
+;-- Red
+ZERO:  EQU  $00
+LINE:  EQU  $80
+
+;--- Raquetas
+PADDLE: EQU $3C
+PADDLE_TOP:    EQU $00  ;-- Posicion superior de la raqueta en el campo
+PADDLE_BOTTOM: EQU 168  ;-- Posicion inferior de la raqueta en el campo
+
+                       ;-- 010TTSSS LLLCCCCC
+paddle1pos: DW $4861   ;-- 01001000 01100001  (1, 11)
+paddle2pos: DW $487e   ;-- 01001000 01111110  (30, 11)
+```
+
+Esta es la rutina para pintar las raquetas:
+
+```asm
+;----------------------------------------------------------------------------
+;-- PrintPaddle:  Imprimir la raqueta
+;--
+;--  ENTRADA:
+;--    * HL: Posicion de la raqueta (direccion)
+;----------------------------------------------------------------------------
+PrintPaddle:
+
+    ;-- Parte superior de la raqueta: blanco
+    ld (hl), ZERO
+    call NextScan
+
+    ;-- Pintar la parte visible de la pala
+    ;-- Longitud: 22 scanlines
+    ld b, 22
+printPaddle_loop:
+    ld (hl), PADDLE
+    call NextScan
+    djnz printPaddle_loop
+
+    ;-- La última línea de la pala en blanco
+    ld (hl), ZERO
+    ret
+```
+
+Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Libro-asm-Rubio/02-Pong/06-pong-printPaddle.png)
+
