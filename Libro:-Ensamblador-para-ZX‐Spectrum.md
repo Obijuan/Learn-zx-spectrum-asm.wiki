@@ -1212,3 +1212,5 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Libro-asm-Rubio/02-Pong/06-pong-printPaddle.png)
 
+## Movimiento de las palas
+
