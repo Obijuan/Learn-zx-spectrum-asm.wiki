@@ -23,6 +23,7 @@ Experimentos y log de aprendizaje del libro "Ensamblador para ZX Spectrum ¿Hace
     * [Rutina CLS](#rutina-cls)  
     * [Rutina PrintLine](#rutina-printline)  
     * [Rutina PrintPaddle](#rutina-printpaddle)  
+    * [Movimiento de las palas](#movimiento-de-las-palas)  
 
 # Introducción
 
