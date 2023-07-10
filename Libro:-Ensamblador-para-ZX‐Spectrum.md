@@ -1057,5 +1057,11 @@ Al apretar las teclas A,Z,O,0 se activan los píxeles correspondientes. En esta 
 
 ## Paso 3: Palas y línea central
 
+Los atributos de la pantalla empiezan en la dirección `$5800`. Hay 32 columnas y 24 líneas.  El atributo es el mismo para cada celda (grupo de 8x8 píxeles)
+
+### Rutina CLS
+
+### Rutina PrintLine
+
 
 
