@@ -827,10 +827,91 @@ NextScan:
     ret
 ```
 
-Desde el fichero `Main.asm` hacemos un bucle para dibujar una línea vertical de 192 scanlines (192 píxeles de altura). Este es el resultado:
+Desde el fichero `Main.asm` hacemos un bucle para dibujar una línea vertical de 192 scanlines (192 píxeles de altura).
+
+```asm
+   org $8000
+
+    ;-- Dibujar Linea vertical izquierda
+    ;-- Apuntar a la celda (0,0)
+    ld hl, $4000
+    ld b, 192  ;-- Recorrer las 192 scanlines...
+loop:
+    ld (hl), $3c  ;-- Escribir en memoria de video
+    call NextScan ;-- Siguiente scanline
+
+    ;-- DEBUG: Hacer una pausa para ver como se
+    ;-- dibuja la linea de arriba hacia abajo
+    ;halt  
+    djnz loop
+
+    include "Video.asm"
+    end $8000
+```
+
+Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Libro-asm-Rubio/02-Pong/01-pong-vertical1.png)  
 
 ### Rutina PreviousScan
 
+Esta rutina es similar a NextScan pero nos devuelve el scanline anterior, en vez del siguiente:
+
+```asm
+;--------------------------------------------------------------------
+;--  PreviousScan: Obtener la direccion scanline anterior
+;--
+;--  ENTRADA:
+;--    * HL: Scanline actual
+;--  SALIDA:
+;--    * HL: Scanline anterior
+;--
+;--  Formato direccion: 010TTSSS LLLCCCCC
+;---------------------------------------------------------------------
+PreviousScan:
+
+    ;-- Decrementar el scanline
+    ld a,h
+    dec h
+    and $7
+    ret nz  ;-- Nos quedamos en la fila actual
+
+    ;-- El scanline está en la fila anterior. Hay que decrementar
+    ;-- la fila
+    ld a, l
+    sub $20
+    ld l,a
+    ret c  ;-- Hemos cambiado de fila, y de tercio
+
+    ;-- Hay que incrementar el tercio para que se quede como está
+    ld a,h 
+    add a, $08
+    ld h,a
+
+    ret
+```
+
+Ampliamos el programa `Main.asm` para dibujar una línea vertical por la derecha, de abajo hacia arriba para probar PreviousScan
+
+```asm
+    ;--------------- Dibujar linea vertical derecha
+    ;-- La dibujamos de abajo hacia arriba, para probar la
+    ;-- rutina PreviousScan
+    ld hl, $57FF  ;-- Posicion: (255,192)
+    ld b,192      ;-- Recorrer las 192 scanlines
+
+loop2:
+    ld (hl), $3c
+    call PreviousScan
+
+    ;-- DEBUG: Hacer una pausa para ver el dibujo
+    ;-- de la linea
+    ;-- halt
+    djnz loop2
+    ret
+```
+
+Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Libro-asm-Rubio/02-Pong/02-pong-vertical2.png)  
 
