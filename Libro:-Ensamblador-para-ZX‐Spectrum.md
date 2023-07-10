@@ -1114,5 +1114,49 @@ En el programa principal se pone el borde rojo y se llama a CLS para poner el fo
 
 ### Rutina PrintLine
 
+La red está formada por 24 caracteres. El Sprite de la red (8x8) tiene la línea superior en blanco, la inferior en blanco y la central es una línea vertical de 4 píxeles de ancho. Los sprintes se define en el fichero `Sprites.asm`
 
+```asm
+;-- Red
+ZERO:  EQU  $00
+LINE:  EQU  $80
+```
+
+Esta es la rutina:
+
+```asm
+;-----------------------------------------------------------------------------
+;-- PrintLine:  Imprimir la linea central de la red
+;-----------------------------------------------------------------------------
+PrintLine:
+    ld b, 24      ;-- Tamaño: 24 líneas
+    ld hl, $4010  ;-- Columna central, Primera línea (16,0)
+
+PrintLine_loop:
+    ;-- No hay parte superior de la linea
+    ld (hl), ZERO
+    inc h
+    push bc
+
+    ld b, 6        ;-- Pintar 6 lineas verticales  
+PrintLine_loop2:
+    ld (hl), LINE  ;-- Pintar linea vertical
+    inc h          ;-- Siguiente scanline
+    djnz PrintLine_loop2
+
+    pop bc
+
+    ;-- Pintar ultimo tramo: sin linea
+    ld (hl), ZERO
+    call NextScan
+
+    ;-- Repetir para las 24 líneas
+    djnz PrintLine_loop
+
+    ret
+```
+
+Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Libro-asm-Rubio/02-Pong/05-pong-printLine.png)
 
