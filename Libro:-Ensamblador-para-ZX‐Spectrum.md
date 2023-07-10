@@ -20,6 +20,7 @@ Experimentos y log de aprendizaje del libro "Ensamblador para ZX Spectrum ¿Hace
   * [Paso 2: Teclas de control](#paso-2-teclas-de-control)  
     * [Rutina ScanKeys](#rutina-scankeys)  
   * [Pase 3: Palas y línea central](#paso-3-palas-y-l%C3%ADnea-central)  
+    * [Rutina CLS](#rutina-cls)  
 
 # Introducción
 
