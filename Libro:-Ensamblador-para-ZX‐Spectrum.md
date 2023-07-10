@@ -1108,6 +1108,9 @@ En el programa principal se pone el borde rojo y se llama a CLS para poner el fo
     end $8000
 ```
 
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Libro-asm-Rubio/02-Pong/04-pong-cls.png)
+
+
 ### Rutina PrintLine
 
 
