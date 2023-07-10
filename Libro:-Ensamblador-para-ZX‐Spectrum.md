@@ -1054,5 +1054,7 @@ Al apretar las teclas A,Z,O,0 se activan los píxeles correspondientes. En esta 
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Libro-asm-Rubio/02-Pong/03-pong-teclas.gif)  
 
+## Paso 3: Palas y línea central
+
 
 
