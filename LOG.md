@@ -98,6 +98,10 @@ MACRO CLS ,paper,ink
 ENDM
 ```
 
+Este es el resultado:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/02-leds.png)  
+
 
 
 
