@@ -1215,6 +1215,7 @@ Este es el resultado:
 
 ## Movimiento de las palas
 
-Para mover las palas hay que aprender primero a leer el teclado. Esto se hace por escaneo. El teclado está dividido en 8 semifilas, cada una compuesta de 5 teclas (hay 40 teclas en total). A través del puerto de salida $FE se envía el código correspondiente de la semifila (Lógica negativa: todos los bits a 1 y el bit a 0 indica la semifila a escanear)
+Para mover las palas hay que aprender primero a leer el teclado. Esto se hace por escaneo. El teclado está dividido en 8 semifilas, cada una compuesta de 5 teclas (hay 40 teclas en total). A través del bus de direcciones (byte alto) se envía el código correspondiente de la semifila (Lógica negativa: todos los bits a 1 y el bit a 0 indica la semifila a escanear). A continuación, a través del puerto $FE leemos el código de la tecla. Un 0 significa tecla apreta, y un 1 NO pulsada
 
 ### Rutina ScanKeys
+
