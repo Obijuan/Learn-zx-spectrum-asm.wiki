@@ -2999,6 +2999,9 @@ sprite_led_on:  DEFB $00, $3C, $7E, $7E, $7A, $76, $3C, $00
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/DEZ80/01-reto-2-1.gif)
 
+### Reto-2.8: Pelota con gravedad
+
+TODO
 
 
 
