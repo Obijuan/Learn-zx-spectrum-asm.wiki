@@ -308,6 +308,8 @@ inf: jr inf
     end $8000
 ```
 
+En esta **animación** se muestra el funcionamiento
 
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/05-led-keyboard.gif)  
 
 
