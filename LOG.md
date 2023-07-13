@@ -455,3 +455,5 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/07-led-3-sprites.png)
 
+### Nuevo LED parpadeante
+
