@@ -536,3 +536,6 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/08-led-3-blink.gif)
 
+### Animación: Manic Miner!
+
+TODO
