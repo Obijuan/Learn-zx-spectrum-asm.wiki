@@ -110,6 +110,114 @@ https://wiki.speccy.org/cursos/ensamblador/teclado
 
 Ahí hay una rutina para leer cualquier tecla. Hay que poner a 0 el byte alto de las direcciones **para activar todas las semifilas**
 
+Las rutinas del teclado las estoy poniendo en `Keyboard.asm`:
 
+```asm
+;----------------------------------------------------------------------------
+;-- RUTINAS DE TECLADO
+;----------------------------------------------------------------------------
+
+;-----------------------------------------------------------------------
+; Wait_key_pressed: Esperar hasta que se pulse una tecla cualquiera
+;-----------------------------------------------------------------------
+Wait_Key_Pressed:
+    xor a             ; A = 0
+    in a, (KEY_PORT)  ;-- Leer teclado
+    or $E0            ;-- 1110 0000  ;-- Activar resto de bits
+    inc a             ;-- Si no pulsado, inc a --> A=0
+    jr z, Wait_Key_Pressed  ;-- No hay tecla pulsada. Esperar...
+
+    ;-- Fin: No se devuelve la tecla pulsada...
+    ret
+ 
+
+;-----------------------------------------------------------------------
+; Esta rutina espera a que no haya ninguna tecla pulsada para volver,
+; consultando las diferentes filas del teclado en un bucle.
+;-----------------------------------------------------------------------
+Wait_Key_Released:
+ XOR A
+ IN A, ($FE)
+ OR 224
+ INC A
+ JR NZ, Wait_Key_Released
+ RET
+
+;----------------------------------------------------------------------
+;-- Esperar a que una tecla se pulse y luego se libere
+;----------------------------------------------------------------------
+Wait_Key:
+    call Wait_Key_Pressed
+    call Wait_Key_Released
+    ret
+```
+
+En este ejemplo: `03-debug-key-pressed.asm` se imprime el carácter 'A' y se espera a que se pulse una tecla. Luego se imprime 'B' y al apretar otra tecla se imprime 'C'
+
+```asm
+  include "zxspectrum.h"  
+
+;------------------------------------
+;--- VARIABLES DEL SISTEMA
+;------------------------------------
+
+;-- Atributos permanentes del sistema. Es lo que se usa cuando se llama 
+;-- a CLS
+;-- Formato:  Flash, Bright, paper (3-bits), ink (3-bits)
+ATTR_S: EQU $5C8D
+
+;-------------------------------------------------
+;-- Rutina de CLS en ROM
+;-- Altera el valor de los registros AF, BC, DE Y HL
+;----------------------------------------------------
+ROM_CLS: EQU $0DAF
+
+  org $8000
+  
+  ;------------- Pasar a Dark Mode ------------
+  BORDER BLACK
+  
+  ;-- Establecer los atributos permanentes
+  SET_ATTR_S BLACK, GREEN
+
+  ;-- Borrar la pantalla
+  CALL ROM_CLS
+  ;--------------------------------------------
+
+  ;-- Imprimir un caracter
+  ld a, 'A'
+  rst $10
+
+  ;-- Esperar a que se pulse una tecla cualquiera
+  call Wait_Key
+
+  ;-- Imprimir otro caracter
+  ld a, 'B'
+  rst $10
+    
+  ;-- Esperar a que se pulse otra tecla
+  call Wait_Key
+
+  ;-- Imprimir otro caracter
+  ld a, 'C'
+  rst $10
+
+  ;-- Terminar
+inf: jr inf
+
+
+    include "Video.asm"
+    include "Keyboard.asm"
+
+    end $8000
+```
+
+En esta **animación** se muestra se muestra el funcionamiento:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/03-keyboard.gif)
+
+Tras apretar dos teclas aparece "ABC" en la pantalla:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/03-keyboard.gif)    
 
 
