@@ -312,4 +312,86 @@ En esta **animación** se muestra el funcionamiento
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/05-led-keyboard.gif)  
 
+Esta es la versión del led parpadeante, que parpadea con periodo de 1 segundo: `05-led-blink.asm`
+
+```asm
+ include "zxspectrum.h"  
+
+  org $8000
+  
+  ;------------- Pasar a Dark Mode ------------
+  BORDER BLACK
+  
+  ;-- Establecer los atributos permanentes
+  SET_ATTR_S BLACK, GREEN
+
+  ;-- Borrar la pantalla
+  CALL ROM_CLS
+  ;--------------------------------------------
+
+loop:
+    
+    ;-- Dibujar led apagado
+    ld hl, $4000
+    ld de, sprite_led_off
+    call draw_sprite8
+
+    ;-- Esperar
+    call wait_500ms
+
+    ;-- Dibujar led encendido
+    ld hl, $4000
+    ld de, sprite_led_on
+    call draw_sprite8
+
+    ;-- Esperar
+    call wait_500ms
+
+    jr loop
+
+;-------------------
+;-- SPRITES
+;-------------------  
+;-- Led apagado
+sprite_led_off: DEFB $00, $3C, $42, $42, $42, $42, $3C, $00
+
+;-- Led encendido
+sprite_led_on:  DEFB $00, $3C, $7E, $7E, $7A, $76, $3C, $00
+
+
+    include "Video.asm"
+    include "Keyboard.asm"
+    include "Delay.asm"
+
+    end $8000
+```
+
+Esta es la rutina **draw_sprite8** para dibujar un sprite de 8 líneas (y bytes)
+
+```asm
+;-----------------------------------------------------------------------------
+;-- draw_sprite: Dibujar un sprite (de 8 lineas) en la pantalla (de 8 lineas)
+;-- 
+;-- ENTRADAS:
+;--   * HL: Direccion de la memoria de video
+;--   * DE: Direccion del sprite a pintar
+;-----------------------------------------------------------------------------
+draw_sprite8:
+  
+  ld b, 8  ;-- El sprite tiene 8 lineas
+
+sprite_loop:
+  ld a, (de)  ;-- Leer byte del sprite
+  ld (hl), a  ;-- Mostrar byte en pantalla
+  inc h       ;-- Siguiente linea
+  inc de      ;-- Siguiente byte
+  djnz sprite_loop
+
+  ret
+```
+
+Esta es la animación:
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/06-led-blink.gif)  
+
 
