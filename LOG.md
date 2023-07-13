@@ -218,6 +218,6 @@ En esta **animación** se muestra se muestra el funcionamiento:
 
 Tras apretar dos teclas aparece "ABC" en la pantalla:
 
-![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/03-keyboard.gif)    
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/04-keyboard.png)    
 
 
