@@ -400,7 +400,7 @@ Esta es la animación:
 
 He creado un sprite intermedio entre apagado y encendido... no es demasiado bueno, pero hay que probarlo
 
-```z80
+```asm
  include "zxspectrum.h"  
 
   org $8000
