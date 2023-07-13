@@ -104,6 +104,11 @@ Este es el resultado:
 
 ## 2023-07-13
 
+Para depurar con facilidad voy a usar el teclado. Estoy leyendo la información del teclado de la wiki de speccy, que está muy bien:
+
+https://wiki.speccy.org/cursos/ensamblador/teclado
+
+Ahí hay una rutina para leer cualquier tecla. Hay que poner a 0 el byte alto de las direcciones **para activar todas las semifilas**
 
 
 
