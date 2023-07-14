@@ -538,6 +538,12 @@ Este es el resultado:
 
 ## 2023-07-14
 
-### Animación: Manic Miner!
+### Sprites: Manic Miner!
+
+Voy a hacer los sprites del Manic Miner! Este fue uno de los primeros juegos de Spectrum que tuve, y me pareció increible!
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/09-Manic-miner.png)
 
 TODO
+
+
