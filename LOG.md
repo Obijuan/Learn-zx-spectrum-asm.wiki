@@ -731,3 +731,7 @@ sprite_Manic_miner2_2:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/11-Manic-miner.gif)
 
+### Más Sprites del Manic Miner!
+
+TODO: Suelo y ladrillos
+
