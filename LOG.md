@@ -886,5 +886,11 @@ Este es el resultado:
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/13-Manic-miner-sprites.png)  
 
+## 2023-07-15
+
+Sigo creando Sprites... Ahora toca la llave y las estalacticas que están en la parte superior de la cueva
+
+![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/14-Manic-miner-sprites.png)
+
 
 
