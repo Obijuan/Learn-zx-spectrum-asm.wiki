@@ -1045,3 +1045,6 @@ sprite_llave:
 ```
 
 ![](https://github.com/Obijuan/Learn-zx-spectrum-asm/blob/main/wiki/Log/15-Manic-miner-sprites.png)  
+
+## 2023-07-17
+
