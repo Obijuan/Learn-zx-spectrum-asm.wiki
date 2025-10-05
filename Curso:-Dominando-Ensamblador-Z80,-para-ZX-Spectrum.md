@@ -32,7 +32,7 @@ El [curso DEZ80](https://github.com/Obijuan/DEZ80/wiki/), de Fran Gallego está 
     * [Rutina de Plot(x,y)](#rutina-de-plotxy)  
     * [Partícula de 1 pixel confinada en celda 0,0](#part%C3%ADcula-de-1-pixel-confinada-en-celda-00)  
     * [Dos particulas confinadas](#dos-particulas-confinadas)   
-  * [Reto 2.7: Trampa](#reto-27-trampa
+  * [Reto 2.7: Trampa](#reto-27-trampa)  
   * [Reto 2.8: Pelota con gravedad](#reto-28-pelota-con-gravedad)    
   
 
